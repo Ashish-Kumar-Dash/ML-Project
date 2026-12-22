@@ -118,3 +118,25 @@ __all__ = [
     "freeze_time_mixers",
     "time_mixer_fingerprint",
 ]
+
+
+class ZeroTimeMixer(FixedAvgPoolTimeMixer):
+    """Generator bypass: the time-mixer outputs exactly zero (GELU(0) = 0).
+
+    The missing-signal prompt is still added after it, so only the generated
+    content is removed. Zero parameters.
+    """
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return super().forward(x) * 0.0
+
+
+def swap_zero_mixers(model: nn.Module, embed_dim: Optional[int] = None) -> nn.Module:
+    """Replace the nine time-mixing layers with ZeroTimeMixer (generator bypass)."""
+    if embed_dim is None:
+        embed_dim = getattr(model, "prompt_dim", 30)
+    lens = {m: getattr(model, f"{m}len", 50) for m in "lav"}
+    for layer_name, mod in TIME_MIXING_LAYERS.items():
+        assert hasattr(model, layer_name), f"time-mixing layer absent: {layer_name}"
+        setattr(model, layer_name, ZeroTimeMixer(out_len=lens[mod], embed_dim=embed_dim))
+    return model
