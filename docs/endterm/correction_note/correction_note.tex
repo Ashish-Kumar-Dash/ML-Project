@@ -22,7 +22,7 @@ Indian Institute of Technology Bhilai, India\\
 \maketitle
 
 \begin{abstract}
-To Zirun Guo, Tao Jin and Zhou Zhao (Zhejiang University; Shanghai Artificial Intelligence Laboratory). We audited the public code release \url{https://github.com/zrguo/MPLMM} (commit \texttt{c6f8d18}) on CMU-MOSI as part of a course project at IIT Bhilai. Your README notes that the repository is a reconstructed code base and invites error reports, so we report eight faults, each located at a line number, with the measured effect and a proposed fix. The most consequential are as follows. (1) The missing-type prompt and its three coupling matrices are zero-initialised on both sides of a bilinear product, so they receive exactly zero gradient and stay zero in every run; the released code therefore cannot produce the missing-type ablation of Table~3. A re-initialisation to $\mathcal{N}(0,0.02)$ makes all four tensors train. (2) Final metrics are computed on the validation split, not the test split. (3) Modality dropout is applied to the validation and test splits. (4) The default schedule stops before convergence. With the released defaults we obtain 57.55\% six-case Acc-2 on MOSI against the reported 72.14\%; a corrected schedule gives 67.51\%. We do not claim that the paper's reported numbers are wrong. We ask for the fixes below, or for the configuration that produced the paper's tables.
+To Zirun Guo, Tao Jin and Zhou Zhao (Zhejiang University; Shanghai Artificial Intelligence Laboratory). We audited the public code release \url{https://github.com/zrguo/MPLMM} (commit \texttt{c6f8d18}) on CMU-MOSI as part of a course project at IIT Bhilai. Your README notes that the repository is a reconstructed code base and invites error reports, so we report eight faults, each located at a line number, with the measured effect and a proposed fix. The most consequential are as follows. (1) The missing-type prompt and its three coupling matrices are zero-initialised on both sides of a bilinear product, so they receive exactly zero gradient and stay zero in every run; the released code therefore cannot produce the missing-type ablation of Table~3. A re-initialisation to $\mathcal{N}(0,0.02)$ makes all four tensors train. (2) Final metrics are computed on the validation split, not the test split. (3) Modality dropout is applied to the validation and test splits. (4) The default epochs and missing rate differ from those in the paper. Our closest comparable run gives 67.51\% six-case Acc-2 on MOSI against the reported 72.14\%. We do not claim that the paper's reported numbers are wrong. We ask for the fixes below, or for the configuration that produced the paper's tables.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -54,7 +54,7 @@ Table~\ref{tab:faults} summarises the eight items. Line numbers refer to \texttt
 2 & \texttt{src/train.py:160} (and 140) & final metrics computed with \texttt{test=False} & reported numbers are 229 validation samples & \texttt{test=True}\\
 3 & \texttt{src/utils.py} \texttt{get\_data}; \texttt{src/mosidata.py:55--56} & \texttt{drop\_rate} applied to valid and test & stochastic evaluation and selection signal & dropout on train only; force each case at test\\
 4 & \texttt{src/train.py:144, 154} & selection and LR decay on validation loss; paper reports accuracy & contributes to the gap with 2, 3 and 5 & document, or select on validation accuracy\\
-5 & \texttt{main.py:78--80} & defaults: 40 epochs, \texttt{when}=10, \texttt{drop\_rate} 0.6 & 57.55\% vs 72.14\% reported; corrected schedule 67.51\% & publish the exact configuration per table\\
+5 & \texttt{main.py:78--80} & defaults: 40 epochs, \texttt{when}=10, \texttt{drop\_rate} 0.6 & differ from the paper's 30 epochs and 0.7; effect not isolated & publish the exact configuration per table\\
 6 & \texttt{src/model.py:187--201} & nine time-mixers hold $\ell_{out}(\ell_p+\sum\ell_{in})+\ell_{out}$ weights each & 1,115,666 trainable at unaligned length, 104\% of the backbone & disclose the length scaling\\
 7 & \texttt{src/model.py:469--472} & \texttt{MLPLayer} \texttt{is\_Fusion} branches are identical & flag has no effect & remove, or restore the intended operator\\
 8 & README; \texttt{utils.py:81}; \texttt{train.py:27, 66, 119, 159} & undeclared dependencies; \texttt{torch.load}/scheduler incompatible with current PyTorch; unconditional \texttt{DataParallel} & clean install fails; own checkpoints do not load & requirements file; patches below\\
@@ -74,6 +74,8 @@ Table~\ref{tab:faults} summarises the eight items. Line numbers refer to \texttt
 \item Adam at learning rate 1 with weight decay.
 \end{itemize}
 The tensors are all-zero in 55 of 55 trained runs that record the flag, and on real trained weights. In every forward pass, $3\times16$ inert tokens are prepended to the three transformers.
+
+\textbf{Prior report.} Issue~\#15 of your repository reported these all-zero tensors in March 2025; this section adds the reason and a check.
 
 \textbf{Impact.} The missing-type component of the Table~3 ablation cannot be reproduced from this code. By Table~3 itself the component is worth about 0.2 points (71.94 vs 72.14), so this fault does \emph{not} explain the reproduction gap.
 
@@ -105,10 +107,10 @@ We compared both initialisations from the same seed over 50 Adam steps on all se
 \subsection{Selection on loss, and default schedule (items 4 and 5)}
 Checkpoints are saved when validation loss improves (\texttt{train.py:154}), and \texttt{ReduceLROnPlateau} steps on the same loss (line 144). The paper reports accuracy. This is a common choice; we list it because it interacts with items 2 and 3.
 
-The defaults in \texttt{main.py:78--80} are 40 epochs, decay patience 10 and \texttt{drop\_rate} 0.6, whereas the paper's reported optimum is 0.7. In our runs this schedule stops before convergence and then decays the learning rate 100$\times$.
+The defaults in \texttt{main.py:78--80} are 40 epochs, decay patience 10 and \texttt{drop\_rate} 0.6, whereas the paper's reported optimum is 0.7. We have not isolated the effect of this difference.
 
 \subsection{Undisclosed length scaling and a dead flag (items 6 and 7)}
-Each generation layer flagged \texttt{is\_Fusion=True} is a \texttt{Conv1d(kernel\_size=1)} applied after a transpose. The convolution's channel axis is therefore \emph{time}, so the layer is a dense, position-indexed map over time and pointwise over features. Perturbing one input time step moves 50 of 50 output positions; perturbing one feature moves 1 of 30. Its parameter count, $\ell_{out}(\ell_p+\sum\ell_{in})+\ell_{out}$, is verified by instantiation. Total trainable parameters are 88,141 at aligned length (8.2\% of the 1,071,211-parameter backbone) and 1,115,666 at unaligned length (375/500), which is 104\%. The paper's 5--10\% figure holds only for aligned inputs. Separately, the two branches of \texttt{MLPLayer.\_\_init\_\_} selected by \texttt{is\_Fusion} (\texttt{model.py:469--472}) are identical, so the flag has no effect. If a different operator was intended for the fusion layers, it may have been lost in the reconstruction.
+Each generation layer flagged \texttt{is\_Fusion=True} is a \texttt{Conv1d(kernel\_size=1)} applied after a transpose. The convolution's channel axis is therefore \emph{time}, so the layer is a dense, position-indexed map over time and pointwise over features. Perturbing one input time step moves 50 of 50 output positions; perturbing one feature moves 1 of 30. Its parameter count, $\ell_{out}(\ell_p+\sum\ell_{in})+\ell_{out}$, is verified by instantiation. Total trainable parameters are 88,141 at aligned length (8.2\% of the 1,071,211-parameter backbone) and 1,115,666 at unaligned length (375/500), which is 104\%. The paper's 5--10\% figure is consistent with our aligned inputs, not with unaligned ones. Separately, the two branches of \texttt{MLPLayer.\_\_init\_\_} selected by \texttt{is\_Fusion} (\texttt{model.py:469--472}) are identical, so the flag has no effect. If a different operator was intended for the fusion layers, it may have been lost in the reconstruction.
 
 \subsection{Environment (item 8)}
 \begin{enumerate}
@@ -137,13 +139,13 @@ Patches (b) and (c) are the runtime shims we used for every run. The patch for i
 \toprule
 configuration & Acc-2\\
 \midrule
-released defaults & 57.55\\
-corrected schedule (batch 64, 200 epochs, \texttt{when} 30) & 67.51\\
+
+our run (batch 64, 200 epochs, \texttt{when} 30) & 67.51\\
 paper (reported) & 72.14\\
 \bottomrule
 \end{tabular}
 \end{table}
-Against the paper, the corrected run's deficit is $-$6.45 points when text is absent (cases 0, 3, 4) and $-$2.82 when text is present (cases 1, 2, 5). The backbone itself is healthy: a MulT trained from scratch reaches 80.18\% on complete data, and freezing it costs 2.1 points. The corrected baseline is one seed, and the remaining 4.63-point gap is unexplained. We have not reproduced the paper's stated 30-epoch setting.
+The launch command of the 67.51\% run was not recorded, and we have no run of the released defaults unchanged. Against the paper, this run's deficit is $-$6.45 points when text is absent (cases 0, 3, 4) and $-$2.82 when text is present (cases 1, 2, 5). The backbone itself is healthy: a MulT trained from scratch reaches 80.18\% on complete data, and freezing it costs 2.1 points. The corrected baseline is one seed, and the remaining 4.63-point gap is unexplained. We have not reproduced the paper's stated 30-epoch setting.
 
 \section{Requests}
 \begin{enumerate}

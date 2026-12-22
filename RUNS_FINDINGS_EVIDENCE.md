@@ -35,7 +35,7 @@ This document establishes the empirical proof, raw run records, log excerpts, an
 flowchart TD
     subgraph UpstreamAudit ["Phase 1: Upstream Implementation Audit"]
         H1["H1: Missing-Type Prompt Dead Trap<br><b>(48 tokens inert in 55/55 runs)</b>"]
-        H2["H2: Baseline Non-Reproduction<br><b>(57.55% vs 72.14%; 4 code faults)</b>"]
+        H2["H2: Baseline Non-Reproduction<br><b>(67.51% vs 72.14%; code faults located)</b>"]
         H3["H3: Quadratic Parameter Explosion<br><b>(1.12M params at native = 104% backbone)</b>"]
     end
 
@@ -69,18 +69,18 @@ flowchart TD
 
 | SOP Commitment | Delivered? | Ground-Truth Evidence / Artifact Location | Key Result Summary |
 |---|:---:|---|---|
-| **Q1 Structural Scaling** | **Yes** | [`results/param_audit.txt`](file:///home/user/Downloads/ML-project/ML-Project/results/param_audit.txt), [`results/receptive_field.txt`](file:///home/user/Downloads/ML-project/ML-Project/results/receptive_field.txt) | Exact closed form confirmed against instantiated models; dense weights tie directly to sequence length, exploding to 1,115,666 params ($104.2\%$ of backbone) at native unaligned length. |
-| **Reproduction Gate ($72.14\% \pm 2$)** | **No (Code Fault)** | [`runs/mosi_gate/GATE_RECORD.md`](file:///home/user/Downloads/ML-project/ML-Project/runs/mosi_gate/GATE_RECORD.md), [`runs/mosi_bs64_e200/eval.log`](file:///home/user/Downloads/ML-project/ML-Project/runs/mosi_bs64_e200/eval.log) | Released defaults yield $57.55\%$; corrected schedule yields $67.51\%$ (gap 4.63 pts). Non-reproduction explained by 4 compounding bugs in `train.py` and `mosidata.py`. |
-| **Dead-Prompt Repair** | **Mechanism Only** | [`results/dead_prompt_repair.txt`](file:///home/user/Downloads/ML-project/ML-Project/results/dead_prompt_repair.txt), [`tools/verify_dead_prompt_repair.py`](file:///home/user/Downloads/ML-project/ML-Project/tools/verify_dead_prompt_repair.py) | Mathematical zero-gradient trap proven. Re-initialization with $\mathcal{N}(0, 0.02)$ restores non-zero gradients at step 2 (max displacement 0.029, output shift 0.953). |
-| **Q2 Diagnostic Ladder ($L1 \to L2' \to L2$)** | **Partly (Vision Only)** | [`results/clip_extractor_results.md`](file:///home/user/Downloads/ML-project/ML-Project/results/clip_extractor_results.md), [`results/clip_rungs_runs.csv`](file:///home/user/Downloads/ML-project/ML-Project/results/clip_rungs_runs.csv) | Real OpenAI CLIP ViT-B/32 extracted across all 2,199 clips. Audio stays COVAREP (wav2vec2 not extracted). Synthetic $L2$ repurposed as noise stressor. |
-| **Sequence Length Ladder ($50/100/200/\text{Native}$)** | **Yes** | [`results/pool_ladder.txt`](file:///home/user/Downloads/ML-project/ML-Project/results/pool_ladder.txt), [`results/fidelity_audit.json`](file:///home/user/Downloads/ML-project/ML-Project/results/fidelity_audit.json) | 18 converged 200-epoch runs across $L50, L100, L200$ plus 6 box native runs and 6 second-machine native runs ($n = 6 \text{ vs } 6$). |
-| **Q3 Length-Invariant Operator** | **Yes** | [`lenmod/operator.py`](file:///home/user/Downloads/ML-project/ML-Project/lenmod/operator.py), [`lenmod/invariant.py`](file:///home/user/Downloads/ML-project/ML-Project/lenmod/invariant.py) | Multi-head cross-attention over 50 canonical learned queries; strictly 46,980 parameters across all 9 layers (5,220 per layer) at every length. |
-| **Operator Ablations at $\ell = 200$** | **Yes** | [`results/arms_abcd_l200.csv`](file:///home/user/Downloads/ML-project/ML-Project/results/arms_abcd_l200.csv), [`results/arms_cd_l200.md`](file:///home/user/Downloads/ML-project/ML-Project/results/arms_cd_l200.md) | Evaluated Arms A (Dense), B (Invariant), C (Random-Init Frozen Dense), and D (Zero-Param Fixed Average Pool). Fixed pool matches dense baseline ($+0.33$, $p=0.82$). |
-| **Primary Metric $G$: Generation Fidelity** | **Yes (Corrected)** | [`results/fidelity_audit.json`](file:///home/user/Downloads/ML-project/ML-Project/results/fidelity_audit.json), [`results/intermodal_cka.json`](file:///home/user/Downloads/ML-project/ML-Project/results/intermodal_cka.json) | Demonstrated that logged CKA fidelity ($0.32$ vs $0.15$) is driven by left-padding alignment ($0.58$ vs $0.25$ correlation to padding mask). Real-frame CKA is $0.02$. |
+| **Q1 Structural Scaling** | **Yes** | [`results/param_audit.txt`](results/param_audit.txt), [`results/receptive_field.txt`](results/receptive_field.txt) | Exact closed form confirmed against instantiated models; dense weights tie directly to sequence length, exploding to 1,115,666 params ($104.2\%$ of backbone) at native unaligned length. |
+| **Reproduction Gate ($72.14\% \pm 2$)** | **No** | [`runs/mosi_gate/GATE_RECORD.md`](runs/mosi_gate/GATE_RECORD.md), [`runs/mosi_bs64_e200/eval.log`](runs/mosi_bs64_e200/eval.log) | Six-case mean $67.51\%$, 4.63 pts below the paper; gap unexplained. Released defaults were not run unchanged. |
+| **Dead-Prompt Repair** | **Mechanism Only** | [`results/dead_prompt_repair.txt`](results/dead_prompt_repair.txt), [`tools/verify_dead_prompt_repair.py`](tools/verify_dead_prompt_repair.py) | Mathematical zero-gradient trap proven. Re-initialization with $\mathcal{N}(0, 0.02)$ restores non-zero gradients at step 2 (max displacement 0.029, output shift 0.953). |
+| **Q2 Diagnostic Ladder ($L1 \to L2' \to L2$)** | **Partly (Vision Only)** | [`results/clip_extractor_results.md`](results/clip_extractor_results.md), [`results/clip_rungs_runs.csv`](results/clip_rungs_runs.csv) | Real OpenAI CLIP ViT-B/32 extracted across all 2,199 clips. Audio stays COVAREP (wav2vec2 not extracted). Synthetic $L2$ repurposed as noise stressor. |
+| **Sequence Length Ladder ($50/100/200/\text{Native}$)** | **Yes** | [`results/pool_ladder.txt`](results/pool_ladder.txt), [`results/fidelity_audit.json`](results/fidelity_audit.json) | 18 converged 200-epoch runs across $L50, L100, L200$ plus 6 box native runs and 6 second-machine native runs ($n = 6 \text{ vs } 6$). |
+| **Q3 Length-Invariant Operator** | **Yes** | [`lenmod/operator.py`](lenmod/operator.py), [`lenmod/invariant.py`](lenmod/invariant.py) | Multi-head cross-attention over 50 canonical learned queries; strictly 46,980 parameters across all 9 layers (5,220 per layer) at every length. |
+| **Operator Ablations at $\ell = 200$** | **Yes** | [`results/arms_abcd_l200.csv`](results/arms_abcd_l200.csv), [`results/arms_cd_l200.md`](results/arms_cd_l200.md) | Evaluated Arms A (Dense), B (Invariant), C (Random-Init Frozen Dense), and D (Zero-Param Fixed Average Pool). Fixed pool matches dense baseline ($+0.33$, $p=0.82$). |
+| **Primary Metric $G$: Generation Fidelity** | **Yes (Corrected)** | [`results/fidelity_audit.json`](results/fidelity_audit.json), [`results/intermodal_cka.json`](results/intermodal_cka.json) | Demonstrated that logged CKA fidelity ($0.32$ vs $0.15$) is driven by left-padding alignment ($0.58$ vs $0.25$ correlation to padding mask). Real-frame CKA is $0.02$. |
 | **Primary Metric $M$: Margin over Backbone** | **No** | N/A | Excluded to prioritize real-data CLIP extraction and 200-epoch convergence grids. |
 | **Generator-Bypassed Complete Control** | **No** | N/A | Additive complete-data validation selection (`--valid_drop_rate 0.0`) implemented, but true generator-bypassed training was not run. |
-| **Replication Sample Size** | **$n = 3$ Seeds** | [`runs_e200/`](file:///home/user/Downloads/ML-project/ML-Project/runs_e200/) | SOP pre-registered fallback to 3 seeds executed across all 200-epoch factorial grids. |
-| **Real CLIP Extractor & Merge Utility** | **Yes** | [`lenmod/extractors/clip_extractor.py`](file:///home/user/Downloads/ML-project/ML-Project/lenmod/extractors/clip_extractor.py), [`tools/merge_multimodal_features.py`](file:///home/user/Downloads/ML-project/ML-Project/tools/merge_multimodal_features.py) | Extracted 2,199 MP4 clips in 1,079s with 0 failures; verified against OpenAI reference at cosine $0.99886$. |
+| **Replication Sample Size** | **$n = 3$ Seeds** | [`runs_e200/`](runs_e200/) | SOP pre-registered fallback to 3 seeds executed across all 200-epoch factorial grids. |
+| **Real CLIP Extractor & Merge Utility** | **Yes** | [`lenmod/extractors/clip_extractor.py`](lenmod/extractors/clip_extractor.py), [`tools/merge_multimodal_features.py`](tools/merge_multimodal_features.py) | Extracted 2,199 MP4 clips in 1,079s with 0 failures; verified against OpenAI reference at cosine $0.99886$. |
 
 ---
 
@@ -98,10 +98,10 @@ During the forward pass, these tensors interact bilinearly:
 $$\tilde{P}_{\text{type}} = \operatorname{missing\_type\_prompt}[\text{code}] \times m_*$$
 Because both sides of the product are initialized to exact zeros:
 $$\frac{\partial \mathcal{L}}{\partial \operatorname{missing\_type\_prompt}} \propto m_* = 0, \quad \frac{\partial \mathcal{L}}{\partial m_*} \propto \operatorname{missing\_type\_prompt} = 0$$
-Consequently, the gradient is analytically zero, and Adam updates with or without weight decay can never perturb the weights from zero. Exactly 48 tokens ($3 \times 16$) enter the MulT backbone as inert zeros across every forward pass.
+Consequently, the gradient is analytically zero, and Adam updates with or without weight decay can never perturb the weights from zero. The all-zero tensors were first reported in [upstream issue #15](https://github.com/zrguo/MPLMM/issues/15) (March 2025). Exactly 48 tokens ($3 \times 16$) enter the MulT backbone as inert zeros across every forward pass.
 
 ### 3.2. Concrete Run Proof (`results/dead_prompt_repair.txt`)
-Direct test output from [`tools/verify_dead_prompt_repair.py`](file:///home/user/Downloads/ML-project/ML-Project/tools/verify_dead_prompt_repair.py) (50 Adam steps, seed 1, all 7 missing modality cases):
+Direct test output from [`tools/verify_dead_prompt_repair.py`](tools/verify_dead_prompt_repair.py) (50 Adam steps, seed 1, all 7 missing modality cases):
 
 | Metric | Released Upstream Arm (`torch.zeros`) | Repaired Arm ($\mathcal{N}(0, 0.02)$) |
 |---|:---:|:---:|
@@ -119,7 +119,7 @@ Direct test output from [`tools/verify_dead_prompt_repair.py`](file:///home/user
   $$\text{flag } \texttt{missing\_type\_prompt\_all\_zeros} = \mathbf{True} \quad (100\% \text{ of runs})$$
 - Audited across **all 30 real-CLIP runs** in `results/clip_rungs_runs.csv`:
   $$\text{flag } \texttt{missing\_type\_prompt\_all\_zeros} = \mathbf{True} \quad (30/30 \text{ runs})$$
-- Direct inspection of checkpoint [`runs/mt_repair_e200/checkpoint.pt`](file:///home/user/Downloads/ML-project/ML-Project/runs/mt_repair_e200) confirmed all-zero state tensors.
+- Direct inspection of checkpoint [`runs/mt_repair_e200/checkpoint.pt`](runs/mt_repair_e200) confirmed all-zero state tensors.
 - **Scientific Takeaway**: Upstream Table 3 ablation numbers for "missing-type prompts" are mathematically irreproducible because the module never activated in the released codebase.
 
 ---
@@ -130,22 +130,22 @@ Direct test output from [`tools/verify_dead_prompt_repair.py`](file:///home/user
 1. **Wrong Split Evaluated (`train.py:160`)**: Upstream line 140 calculates `test_loss` but discards predictions; line 160 computes test metrics by calling `evaluate(..., test=False)`, thus logging metrics on the **229-sample validation split** rather than the 686-sample test split.
 2. **Modality Corruption of Evaluation Splits (`mosidata.py:55–56`)**: In `get_loader`, `drop_rate` is applied indiscriminately to train, valid, and test sets. Validation loss and test evaluations fluctuate based on random missingness masks.
 3. **Loss-Based Checkpoint Selection (`train.py:144, 154`)**: Upstream selects best checkpoints on validation loss, which frequently misaligns with binary classification accuracy.
-4. **Undertrained Defaults (`main.py:78–80`)**: Defaults set 40 epochs, patience 10, and `drop_rate = 0.6`. The learning rate decays $100\times$ before convergence.
+4. **Defaults Differ from the Paper (`main.py:78–80`)**: 40 epochs, patience 10, `drop_rate = 0.6`; the paper states 30 epochs and a 70% missing rate. Effect not isolated.
 
 ### 4.2. Empirical Convergence Table
 Evaluated on aligned CMU-MOSI ($50/50/50$, $d_a=5, d_v=20, d_l=300$):
 
 | Configuration | Epochs | Batch Size | Patience | Drop Rate | Valid Acc-2 | Test Acc-2 (Reported) | Gap to Paper ($72.14\%$) | Evidence Artifact |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
-| **Released Upstream Defaults** | 40 | 64 | 10 | 0.6 | $68.06\%$ | **$57.55\%$** | **$-14.59\%$** | `runs/mosi_gate/GATE_RECORD.md` |
-| **Gate Protocol (`test=True`)** | 40 | 64 | 10 | 0.7 | $68.06\%$ | **$69.82\%$** | **$-2.32\%$** | `runs/mosi_gate/mosi_seed1.pt` |
-| **Corrected Upstream Loop** | 200 | 64 | 30 | 0.7 | $67.51\%$ | **$67.51\%$** | **$-4.63\%$** | `runs/mosi_bs64_e200/eval.log` |
+| **Released Upstream Defaults** | 40 | 64 | 10 | 0.6 | not run | not run | — | none |
+| **Gate run (split fix)**, random missing case per sample, *not* the six-case mean | 40 | 64 | 10 | 0.7 | $68.06\%$ | $69.82\%$ | not comparable | `runs/mosi_gate/GATE_RECORD.md` |
+| **200-epoch run**, six-case mean (launch command not recorded) | 200 | 64 | 30 | 0.7 | — | **$67.51\%$** | **$-4.63$** | `runs/mosi_bs64_e200/eval.log` |
 | **Published MPLMM Paper** | 30 | 64 | — | 0.7 | — | **$72.14\%$** | **$0.00\%$** | Guo et al. (ACL 2024) |
 
 ### 4.3. Backbone Integrity Check
 To verify that the underlying backbone was not corrupt:
-- **From-Scratch MulT Training** ([`runs/scratch_check/train.log`](file:///home/user/Downloads/ML-project/ML-Project/runs/scratch_check/train.log)): Achieved **$80.18\%$ binary accuracy** ($81.94\%$ non-zero) on complete data.
-- **Frozen Backbone with Prompts** ([`runs/prompt_nodrop/train.log`](file:///home/user/Downloads/ML-project/ML-Project/runs/prompt_nodrop/train.log)): Achieved **$78.05\%$ binary accuracy** ($78.24\%$ non-zero).
+- **From-Scratch MulT Training** ([`runs/scratch_check/train.log`](runs/scratch_check/train.log)): Achieved **$80.18\%$ binary accuracy** ($81.94\%$ non-zero) on complete data.
+- **Frozen Backbone with Prompts** ([`runs/prompt_nodrop/train.log`](runs/prompt_nodrop/train.log)): Achieved **$78.05\%$ binary accuracy** ($78.24\%$ non-zero).
 - Freezing the backbone and training 88,141 prompt parameters costs only **$2.13$ points** on complete data.
 - **Deficit Localization**: In `runs/mosi_bs64_e200/eval.log`, the deficit is heavily concentrated in text-absent cases:
   - Text-present missing cases (Cases 1, 2, 5): Mean = **$77.85\%$** ($-2.82$ pts vs paper's $\sim 80.67\%$).
@@ -287,7 +287,7 @@ CMU-MOSI feature tensors are dominated by left-padding:
 | **Reference Real Text Correlation ($r$)** | $0.562$ | $0.560$ | $0.82$ | Ground-truth benchmark ceiling |
 
 ### 9.3. Audit Verification Standard
-From [`results/fidelity_audit.log`](file:///home/user/Downloads/ML-project/ML-Project/results/fidelity_audit.log):
+From [`results/fidelity_audit.log`](results/fidelity_audit.log):
 - Every checkpoint rebuilt from disk replicated stored evaluation metrics with absolute numerical deviation $\le \mathbf{1.8 \times 10^{-7}}$.
 - None of the CKA metrics predict test accuracy: Spearman $\rho = -0.005$ (logged), $-0.138$ (masked), $-0.014$ (debiased).
 
@@ -406,7 +406,7 @@ where $U$ is an orthonormal projection and $Z \sim \mathcal{N}(0, 0.8)$ is tempo
 | **2** | `src/train.py:160` | Post-training evaluation computed with `test=False` (evaluates validation split). | Reports 229 validation samples instead of 686 test samples; test loss computed and discarded. | Replace with `evaluate(..., test=True)`. |
 | **3** | `src/mosidata.py:55–56` | Modality dropout applied to valid and test dataloaders in `get_loader`. | Validation selection and final metrics evaluated on randomly corrupted triplets. | Restrict `drop_rate` to train; evaluate fixed forced missing codes 0–6. |
 | **4** | `src/train.py:144, 154` | Checkpoint selection and LR plateau decay triggered on validation loss rather than accuracy. | Contributes to reproduction gap when loss and accuracy misalign. | Select checkpoints on clean complete-data validation (`--valid_drop_rate 0.0`). |
-| **5** | `main.py:78–80` | Default hyperparameters set to 40 epochs, patience 10, and drop rate 0.6. | Defaults produce $57.55\%$ vs published $72.14\%$. | Correct schedule to 200 epochs, patience 30, drop rate 0.7 ($67.51\%$). |
+| **5** | `main.py:78–80` | Defaults: 40 epochs, patience 10, drop rate 0.6. | Differ from the paper's 30 epochs and 0.7; effect not isolated. | Publish the exact configuration behind each table. |
 | **6** | `src/model.py:187–201` | Time-mixing pointwise Conv1d applied after transpose; sequence length in channel slot. | Parameters scale quadratically with length, exploding to 1,115,666 ($104.2\%$ of backbone) at native length. | Replace with `LengthInvariant` cross-attention operator ($46,980$ constant params). |
 | **7** | `src/model.py:469–472` | The `is_Fusion` flag executes two textually identical code branches. | Dead configuration flag; provides no architectural differentiation. | Deprecate flag or implement true local temporal convolution. |
 | **8** | `utils.py:81`, `train.py:159` | `torch.load` invoked without `weights_only=False` on full pickled models. | Crashes with unpickling error on PyTorch $\ge 2.6$. | Pass `weights_only=False` to `torch.load`. |
@@ -418,34 +418,34 @@ where $U$ is an orthonormal projection and $Z \sim \mathcal{N}(0, 0.8)$ is tempo
 ## 15. Master File & Artifact Evidence Index
 
 ### Results Tables & Data Ledgers
-- [`results/arms_abcd_l200.csv`](file:///home/user/Downloads/ML-project/ML-Project/results/arms_abcd_l200.csv): Full 12-run per-case evaluation table for Arms A, B, C, D at $\ell=200$.
-- [`results/arms_cd_l200.md`](file:///home/user/Downloads/ML-project/ML-Project/results/arms_cd_l200.md): Statistical significance write-up for the $\ell=200$ operator ablation.
-- [`results/clip_extractor_results.md`](file:///home/user/Downloads/ML-project/ML-Project/results/clip_extractor_results.md): End-term real CLIP ViT-B/32 build, verification, and results report.
-- [`results/clip_rungs_runs.csv`](file:///home/user/Downloads/ML-project/ML-Project/results/clip_rungs_runs.csv): 30-run results matrix for real CLIP, PCA, and PLS vision rungs.
-- [`results/clip_rungs_tests.csv`](file:///home/user/Downloads/ML-project/ML-Project/results/clip_rungs_tests.csv): Exact permutation tests and contrasts across CLIP visual rungs.
-- [`results/dead_prompt_repair.txt`](file:///home/user/Downloads/ML-project/ML-Project/results/dead_prompt_repair.txt): Verification data of dead-prompt gradients and repair dynamics.
-- [`results/param_audit.txt`](file:///home/user/Downloads/ML-project/ML-Project/results/param_audit.txt): Analytical parameter breakdown of MulT and MPLMM time-mixing layers.
-- [`results/receptive_field.txt`](file:///home/user/Downloads/ML-project/ML-Project/results/receptive_field.txt): Empirical verification of dense temporal receptive fields.
-- [`results/diag_mass_all.txt`](file:///home/user/Downloads/ML-project/ML-Project/results/diag_mass_all.txt): Locality ratio audit across all 9 generation layers.
-- [`results/pool_ladder.txt`](file:///home/user/Downloads/ML-project/ML-Project/results/pool_ladder.txt): Tensor geometry and SHA-256 hashes of the sequence ladder.
-- [`results/intermodal_cka.json`](file:///home/user/Downloads/ML-project/ML-Project/results/intermodal_cka.json): Clip-level masked and unmasked inter-modal CKA metrics.
-- [`results/fidelity_audit.json`](file:///home/user/Downloads/ML-project/ML-Project/results/fidelity_audit.json): Full 20-run fidelity audit data with bitwise verification bounds.
-- [`results/native_v2_seed1_identity.txt`](file:///home/user/Downloads/ML-project/ML-Project/results/native_v2_seed1_identity.txt): Bitwise verification log demonstrating non-determinism spread.
+- [`results/arms_abcd_l200.csv`](results/arms_abcd_l200.csv): Full 12-run per-case evaluation table for Arms A, B, C, D at $\ell=200$.
+- [`results/arms_cd_l200.md`](results/arms_cd_l200.md): Statistical significance write-up for the $\ell=200$ operator ablation.
+- [`results/clip_extractor_results.md`](results/clip_extractor_results.md): End-term real CLIP ViT-B/32 build, verification, and results report.
+- [`results/clip_rungs_runs.csv`](results/clip_rungs_runs.csv): 30-run results matrix for real CLIP, PCA, and PLS vision rungs.
+- [`results/clip_rungs_tests.csv`](results/clip_rungs_tests.csv): Exact permutation tests and contrasts across CLIP visual rungs.
+- [`results/dead_prompt_repair.txt`](results/dead_prompt_repair.txt): Verification data of dead-prompt gradients and repair dynamics.
+- [`results/param_audit.txt`](results/param_audit.txt): Analytical parameter breakdown of MulT and MPLMM time-mixing layers.
+- [`results/receptive_field.txt`](results/receptive_field.txt): Empirical verification of dense temporal receptive fields.
+- [`results/diag_mass_all.txt`](results/diag_mass_all.txt): Locality ratio audit across all 9 generation layers.
+- [`results/pool_ladder.txt`](results/pool_ladder.txt): Tensor geometry and SHA-256 hashes of the sequence ladder.
+- [`results/intermodal_cka.json`](results/intermodal_cka.json): Clip-level masked and unmasked inter-modal CKA metrics.
+- [`results/fidelity_audit.json`](results/fidelity_audit.json): Full 20-run fidelity audit data with bitwise verification bounds.
+- [`results/native_v2_seed1_identity.txt`](results/native_v2_seed1_identity.txt): Bitwise verification log demonstrating non-determinism spread.
 
 ### Core Software Modules
-- [`lenmod/operator.py`](file:///home/user/Downloads/ML-project/ML-Project/lenmod/operator.py): Length-Invariant Cross-Attention generator and `swap_time_mixers`.
-- [`lenmod/invariant.py`](file:///home/user/Downloads/ML-project/ML-Project/lenmod/invariant.py): Multi-head attention implementation over canonical learned queries.
-- [`lenmod/ablate.py`](file:///home/user/Downloads/ML-project/ML-Project/lenmod/ablate.py): Implementation of Arms C (Frozen Dense) and D (Fixed Pooling).
-- [`lenmod/hooks.py`](file:///home/user/Downloads/ML-project/ML-Project/lenmod/hooks.py): PyTorch forward hooks for non-intrusive generation fidelity capture.
-- [`lenmod/trainer.py`](file:///home/user/Downloads/ML-project/ML-Project/lenmod/trainer.py): Single-GPU trainer with gradient accumulation and complete-data validation.
-- [`lenmod/transfer.py`](file:///home/user/Downloads/ML-project/ML-Project/lenmod/transfer.py): Selective state-dict transfer excluding dataset-specific projections.
-- [`lenmod/extractors/clip_extractor.py`](file:///home/user/Downloads/ML-project/ML-Project/lenmod/extractors/clip_extractor.py): Verified OpenAI CLIP ViT-B/32 feature extractor.
-- [`run.py`](file:///home/user/Downloads/ML-project/ML-Project/run.py): 7-step build-order experiment runner.
+- [`lenmod/operator.py`](lenmod/operator.py): Length-Invariant Cross-Attention generator and `swap_time_mixers`.
+- [`lenmod/invariant.py`](lenmod/invariant.py): Multi-head attention implementation over canonical learned queries.
+- [`lenmod/ablate.py`](lenmod/ablate.py): Implementation of Arms C (Frozen Dense) and D (Fixed Pooling).
+- [`lenmod/hooks.py`](lenmod/hooks.py): PyTorch forward hooks for non-intrusive generation fidelity capture.
+- [`lenmod/trainer.py`](lenmod/trainer.py): Single-GPU trainer with gradient accumulation and complete-data validation.
+- [`lenmod/transfer.py`](lenmod/transfer.py): Selective state-dict transfer excluding dataset-specific projections.
+- [`lenmod/extractors/clip_extractor.py`](lenmod/extractors/clip_extractor.py): Verified OpenAI CLIP ViT-B/32 feature extractor.
+- [`run.py`](run.py): 7-step build-order experiment runner.
 
 ### Test Automation Suite (27 Passing Tests)
-- [`tests/test_dead_prompts.py`](file:///home/user/Downloads/ML-project/ML-Project/tests/test_dead_prompts.py): Proves missing-type prompt initialization bug.
-- [`tests/test_operator.py`](file:///home/user/Downloads/ML-project/ML-Project/tests/test_operator.py): Asserts exact parameter constancy ($46,980$) across sequence lengths.
-- [`tests/test_hooks.py`](file:///home/user/Downloads/ML-project/ML-Project/tests/test_hooks.py): Asserts CKA mathematical symmetry and hook capture fidelity.
-- [`tests/test_transfer.py`](file:///home/user/Downloads/ML-project/ML-Project/tests/test_transfer.py): Verifies backbone layer freezing and 5 missing projection keys.
-- [`tests/test_memory.py`](file:///home/user/Downloads/ML-project/ML-Project/tests/test_memory.py): Verifies batch 16 peak VRAM within 12 GB card bounds.
-- [`tests/test_clip_extractor.py`](file:///home/user/Downloads/ML-project/ML-Project/tests/test_clip_extractor.py): Validates CLIP extractor against reference weights.
+- [`tests/test_dead_prompts.py`](tests/test_dead_prompts.py): Proves missing-type prompt initialization bug.
+- [`tests/test_operator.py`](tests/test_operator.py): Asserts exact parameter constancy ($46,980$) across sequence lengths.
+- [`tests/test_hooks.py`](tests/test_hooks.py): Asserts CKA mathematical symmetry and hook capture fidelity.
+- [`tests/test_transfer.py`](tests/test_transfer.py): Verifies backbone layer freezing and 5 missing projection keys.
+- [`tests/test_memory.py`](tests/test_memory.py): Verifies batch 16 peak VRAM within 12 GB card bounds.
+- [`tests/test_clip_extractor.py`](tests/test_clip_extractor.py): Validates CLIP extractor against reference weights.
