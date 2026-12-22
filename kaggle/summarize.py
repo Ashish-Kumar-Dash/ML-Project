@@ -1,0 +1,15 @@
+"""Print mean +- SD (n) per arm/config from the grid's json/ folder.  python kaggle/summarize.py OUT"""
+import json, sys, statistics as st
+from collections import defaultdict
+from pathlib import Path
+g = defaultdict(list)
+for f in sorted(Path(sys.argv[1], "json").glob("*.json")):
+    arm, cfg, _ = f.stem.rsplit("_", 2); d = json.load(open(f)); g[(cfg, arm)].append(d)
+def ms(x): return f"{100*st.mean(x):6.2f} +- {100*(st.stdev(x) if len(x) > 1 else 0):4.2f}"
+print(f"{'cfg arm':<22}{'n':>2} {'six-case forced':>16} {'test random':>14} {'shipped valid':>14} {'text-absent':>12} {'text-present':>13}")
+for (cfg, arm), r in sorted(g.items()):
+    pc = lambda d, ks: st.mean(d["test_forced"]["per_case"][k] for k in ks)
+    print(f"{cfg+' '+arm:<22}{len(r):>2} {ms([d['test_forced']['mean'] for d in r]):>16} {ms([d['test_random'] for d in r]):>14} "
+          f"{ms([d['shipped_valid_random'] for d in r]):>14} {100*st.mean(pc(d,'034') for d in r):>11.2f}% {100*st.mean(pc(d,'125') for d in r):>12.2f}%")
+m = next(iter(g.values()))[0]["majority_class_acc"]["test"]
+print(f"\nalways-larger-class accuracy on test: {100*m:.2f}%   (paper: 72.14 six-case mean)")

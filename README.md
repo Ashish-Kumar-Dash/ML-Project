@@ -76,7 +76,7 @@ Using [`tools/benchmark_epoch_timing.py`](tools/benchmark_epoch_timing.py), we t
 
 ## 5. Experimental Results
 
-All experiments were trained for 40 epochs on an RTX 3060, reloaded their lowest validation loss checkpoint, and evaluated strictly on the test set across all 7 modality conditions ($0 \dots 6$). Every run records upstream commit hash `c6f8d18e9222bd65165a3214820201dc51a35f19` in structured JSON:
+**Preliminary pilot: one seed, 40 epochs.** Superseded by the 200-epoch, 3-seed results in [`docs/endterm/report`](docs/endterm/report). Do not cite the differences between rows; the fidelity and CKA columns are dominated by padding layout.
 
 | Run Identifier | Dataset | Sequence Lengths ($L/A/V$) | 9-Layer Parameters | Best Val Loss | Mean Acc-2 (Cases 0–5) | Complete Data (Case 6) | Cosine Fidelity | Linear CKA | Result Artifact |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -86,12 +86,6 @@ All experiments were trained for 40 epochs on an RTX 3060, reloaded their lowest
 | **Ladder L200 Invariant** | `mosi_data_noalign_l200.pkl` | $50/200/200$ | **46,980** | **1.0924** | **67.15%** | 79.12% | 0.1055 | 0.1633 | [`runs/mosi_ladder_l200_invariant/results.json`](runs/mosi_ladder_l200_invariant/results.json) |
 | **Unaligned Baseline** | `mosi_data_noalign.pkl` | $50/375/500$ | 972,175 | 1.0941 | 67.10% | 80.34% | 0.0208 | 0.2656 | [`runs/mosi_noalign_baseline_seed1/results.json`](runs/mosi_noalign_baseline_seed1/results.json) |
 | **Unaligned Invariant** | `mosi_data_noalign.pkl` | $50/375/500$ | **46,980** *(-95.2%)* | 1.1283 | 66.31% | 78.66% | **0.1831** *(~9x)* | 0.1416 | [`runs/mosi_noalign_invariant_seed1/results.json`](runs/mosi_noalign_invariant_seed1/results.json) |
-
-### Key Takeaways:
-1. **Parameter Efficiency**: Invariant operator achieves **95.2% parameter reduction** on unaligned MOSI while matching performance within 0.79% and improving overall test loss ($1.1405$ vs $1.1821$).
-2. **Aligned Gains**: On aligned MOSI, the invariant operator outperforms the dense baseline across all missing modality conditions (+2.42% mean Acc-2, +8.69% complete data).
-3. **Sequence Ladder Stability**: Across the pooling ladder ($50 \rightarrow 100 \rightarrow 200 \rightarrow 375/500$), parameter counts remain strictly locked at 46,980 while accuracy remains steady ($\approx 66.3 - 67.3\%$).
-4. **Generation Fidelity**: On unaligned sequences, the invariant generator produces nearly **9x higher cosine fidelity** to the true reference features (0.1831 vs 0.0208).
 
 ---
 
