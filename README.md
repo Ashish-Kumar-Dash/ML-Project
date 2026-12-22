@@ -11,8 +11,9 @@ The released MPLMM code does not reproduce the paper's MOSI number. Upstream tra
 | paper's stated settings (30 epochs) | 60.61 ± 2.27 | 44.89 | 76.33 |
 | README command (40 epochs) | 62.05 ± 2.74 | 47.14 | 76.96 |
 | 200 epochs | 64.97 ± 1.46 | 51.67 | 78.27 |
+| 200 epochs, generator removed | 63.08 ± 2.08 | 48.14 | 78.03 |
 
-At the paper's settings, removing the generator (all 9 time-mixers output zero), replacing it with fixed pooling, or repairing the dead missing-type prompt changes nothing detectable (exact p ≥ 0.46). The bypass control at 200 epochs is running. Details, raw JSON, logs and tests: [`results/kaggle_t4/`](results/kaggle_t4/README.md).
+At the paper's settings, removing the generator (all 9 time-mixers output zero), replacing it with fixed pooling, or repairing the dead missing-type prompt changes nothing detectable (exact p ≥ 0.46). At 200 epochs, removing the generator costs 1.9 points (63.08 ± 2.08, lower in 4 of 5 seeds, exact p = 0.15), almost all of it in the text-absent cases (−3.5): at most a few points, against a 7.2-point gap to the paper. Details, raw JSON, logs and tests: [`results/kaggle_t4/`](results/kaggle_t4/README.md).
 
 ### Where things are
 
@@ -210,7 +211,7 @@ python run.py --variant invariant --data_path data/ladder/mosi_data_noalign_l200
 - [x] Sequence ladder training duration pricing benchmark across 4 lengths (`tools/benchmark_epoch_timing.py`)
 - [x] Experimental validation across aligned, unaligned, and ladder datasets (`runs/`)
 - [x] Released-code reproduction grid, 5 seeds, three configs; P `released` reproduced exactly in a second session (`results/kaggle_t4/`)
-- [ ] Generator bypass at 200 epochs (running)
+- [x] Generator bypass at 200 epochs (`results/kaggle_t4/`)
 
 ---
 
