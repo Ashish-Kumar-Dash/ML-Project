@@ -5,7 +5,7 @@
 Configs (all batch 64, lr 1e-3 = upstream defaults, when = patience):
   P  paper-stated: 30 epochs, drop 0.7, when 10      R  README command: 40 epochs, drop 0.7, when 10
   E  the old 67.51 setting: 200 epochs, drop 0.7, when 30
-exp main    : P x {released, repair_mtp, pool, bypass}
+exp main    : --cfg (default P) x --arms (default {released, repair_mtp, pool, bypass})
 exp configs : released x {R, E}
 A run is skipped if its result JSON exists, so an interrupted session can simply be restarted.
 """
@@ -18,10 +18,11 @@ ap.add_argument("--data", required=True); ap.add_argument("--backbone", required
 ap.add_argument("--out", required=True); ap.add_argument("--exp", default="main", choices=["main", "configs", "all"])
 ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3, 4, 5])
 ap.add_argument("--arms", nargs="+", default=["released", "repair_mtp", "pool", "bypass"])
+ap.add_argument("--cfg", default="P", choices=list(CFG), help="config for --exp main")
 a = ap.parse_args()
 out = Path(a.out); (out / "ckpt").mkdir(parents=True, exist_ok=True); (out / "logs").mkdir(exist_ok=True); (out / "json").mkdir(exist_ok=True)
 jobs = []
-if a.exp in ("main", "all"): jobs += [(arm, "P", s) for arm in a.arms for s in a.seeds]
+if a.exp in ("main", "all"): jobs += [(arm, a.cfg, s) for arm in a.arms for s in a.seeds]
 if a.exp in ("configs", "all"): jobs += [("released", c, s) for c in ("R", "E") for s in a.seeds]
 for arm, cfg, seed in jobs:
     tag = f"{arm}_{cfg}_s{seed}"; res = out / "json" / f"{tag}.json"
