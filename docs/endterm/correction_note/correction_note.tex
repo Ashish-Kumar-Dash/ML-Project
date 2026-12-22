@@ -22,7 +22,7 @@ Indian Institute of Technology Bhilai, India\\
 \maketitle
 
 \begin{abstract}
-To Zirun Guo, Tao Jin and Zhou Zhao (Zhejiang University; Shanghai Artificial Intelligence Laboratory). We audited the public code release \url{https://github.com/zrguo/MPLMM} (commit \texttt{c6f8d18}) on CMU-MOSI as part of a course project at IIT Bhilai. Your README notes that the repository is a reconstructed code base and invites error reports, so we report eight faults, each located at a line number, with the measured effect and a proposed fix. The most consequential are as follows. (1) The missing-type prompt and its three coupling matrices are zero-initialised on both sides of a bilinear product, so they receive exactly zero gradient and stay zero in every run; the released code therefore cannot produce the missing-type ablation of Table~3. A re-initialisation to $\mathcal{N}(0,0.02)$ makes all four tensors train. (2) Final metrics are computed on the validation split, not the test split. (3) Modality dropout is applied to the validation and test splits. (4) The default epochs and missing rate differ from those in the paper. Our closest comparable run gives 67.51\% six-case Acc-2 on MOSI against the reported 72.14\%. We do not claim that the paper's reported numbers are wrong. We ask for the fixes below, or for the configuration that produced the paper's tables.
+To Zirun Guo, Tao Jin and Zhou Zhao (Zhejiang University; Shanghai Artificial Intelligence Laboratory). We audited the public code release \url{https://github.com/zrguo/MPLMM} (commit \texttt{c6f8d18}) on CMU-MOSI as part of a course project at IIT Bhilai. Your README notes that the repository is a reconstructed code base and invites error reports, so we report eight faults, each located at a line number, with the measured effect and a proposed fix. The most consequential are as follows. (1) The missing-type prompt and its three coupling matrices are zero-initialised on both sides of a bilinear product, so they receive exactly zero gradient and stay zero in every run; the released code therefore cannot produce the missing-type ablation of Table~3. A re-initialisation to $\mathcal{N}(0,0.02)$ makes all four tensors train. (2) Final metrics are computed on the validation split, not the test split. (3) Modality dropout is applied to the validation and test splits. (4) The default epochs and missing rate differ from those in the paper. Run unchanged apart from two compatibility shims, at the paper's stated settings, the released code gives 60.61\% six-case Acc-2 on MOSI (mean of five seeds), and 64.97\% after 200 epochs, against the reported 72.14\%. We do not claim that the paper's reported numbers are wrong. We ask for the fixes below, or for the configuration that produced the paper's tables.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -32,9 +32,9 @@ Reproducibility, code audit, missing modalities, prompt learning, CMU-MOSI.
 \section{Setup}
 \begin{itemize}
 \item \textbf{Code:} upstream \texttt{c6f8d18}, kept unmodified as a submodule. Compatibility shims (items 8b and 8c below) are applied at run time by a wrapper.
-\item \textbf{Hardware and software:} one NVIDIA RTX 3060 (12~GB), PyTorch 2.14.
+\item \textbf{Hardware and software:} one NVIDIA RTX 3060 (12~GB), PyTorch 2.14, for the fault measurements; one NVIDIA Tesla T4 on Kaggle, PyTorch 2.11, for Table~\ref{tab:repro}.
 \item \textbf{Data:} the MulT CMU-MOSI feature release (GloVe-300, COVAREP-5, Facet-20), with splits 1,284 / 229 / 686.
-\item \textbf{Backbone:} MulT pretrained on CMU-MOSEI, then frozen.
+\item \textbf{Backbone:} MulT pretrained on CMU-MOSEI with your README command, then frozen (pretrained separately on each machine).
 \item \textbf{Metric:} the \emph{six-case forced mean Acc-2}. Each of the six missing-modality cases is forced on all 686 test samples, and the six accuracies are averaged.
 \item \textbf{Precision:} the binomial precision floor at $n=686$ is 1.91 points.
 \end{itemize}
@@ -133,19 +133,21 @@ Patches (b) and (c) are the runtime shims we used for every run. The patch for i
 
 \section{Reproduction Results}
 \begin{table}[!h]
-\caption{CMU-MOSI six-case forced mean Acc-2 (\%), upstream training loop, aligned features, seed 1.\label{tab:repro}}
+\caption{CMU-MOSI six-case forced mean Acc-2 (\%), released code and upstream training loop, aligned features, batch 64, drop rate 0.7, mean $\pm$ SD over seeds 1--5.\label{tab:repro}}
 \centering
 \begin{tabular}{lr}
 \toprule
 configuration & Acc-2\\
 \midrule
 
-our run (batch 64, 200 epochs, \texttt{when} 30) & 67.51\\
+paper's setting (30 epochs, \texttt{when} 10) & 60.61 $\pm$ 2.27\\
+README command (40 epochs, \texttt{when} 10) & 62.05 $\pm$ 2.74\\
+200 epochs, \texttt{when} 30 & 64.97 $\pm$ 1.46\\
 paper (reported) & 72.14\\
 \bottomrule
 \end{tabular}
 \end{table}
-The launch command of the 67.51\% run was not recorded, and we have no run of the released defaults unchanged. Against the paper, this run's deficit is $-$6.45 points when text is absent (cases 0, 3, 4) and $-$2.82 when text is present (cases 1, 2, 5). The backbone itself is healthy: a MulT trained from scratch reaches 80.18\% on complete data, and freezing it costs 2.1 points. The corrected baseline is one seed, and the remaining 4.63-point gap is unexplained. We have not reproduced the paper's stated 30-epoch setting.
+Every command is logged, and the 30-epoch runs gave identical results in two separate sessions. The deficit is concentrated where text is absent: at 200 epochs it is $-$11.95 points on cases 0, 3 and 4 (51.67\% against 63.62\%, below the 57.77\% of always predicting the larger class) and $-$2.40 on cases 1, 2 and 5. Validation loss keeps improving long after 30 epochs: the selected checkpoint of the 200-epoch runs comes from epoch 55 to 152. Scored as the released code scores it (validation split, random missing case per sample), the same 200-epoch checkpoints give 70.09\%. The backbone itself is healthy: a MulT trained from scratch reaches 80.18\% on complete data, and freezing it costs 2.1 points.
 
 \section{Requests}
 \begin{enumerate}

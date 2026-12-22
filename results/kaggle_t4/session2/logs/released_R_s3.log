@@ -1,0 +1,148 @@
+CMD: /usr/bin/python3 /kaggle/working/repo/kaggle/run_upstream.py --arm released -- --pretrained_model /kaggle/working/out/mosei.pt --dataset mosi --data_path /kaggle/working/data/mosi_data.pkl --drop_rate 0.7 --num_epochs 40 --when 10 --batch_size 64 --seed 3 --name /kaggle/working/out/ckpt/released_R_s3.pt
+/usr/local/lib/python3.13/dist-packages/torch/__init__.py:1324: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at /pytorch/torch/csrc/tensor/python_tensor.cpp:434.)
+  _C._set_default_tensor_type(t)
+/kaggle/working/repo/third_party/MPLMM/modules/position_embedding.py:20: UserWarning: The number of elements in the out tensor of shape [50] is 50 which does not match the computed number of elements 66. Note that this may occur as a result of rounding error. The out tensor will be resized to a tensor of shape (66,). (Triggered internally at /pytorch/aten/src/ATen/native/cuda/RangeFactories.cu:242.)
+  torch.arange(padding_idx + 1, max_pos, out=getattr(make_positions, buf_name))
+Missing key(s) in state_dict :proj_l.weight
+Missing key(s) in state_dict :proj_a.weight
+Missing key(s) in state_dict :proj_v.weight
+Missing key(s) in state_dict :out_layer.weight
+Missing key(s) in state_dict :out_layer.bias
+--------------------------------------------------
+Epoch  1 | Time 6.8766 sec | Valid Loss 1.4213 | Test Loss 1.4524
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s3.pt
+--------------------------------------------------
+Epoch  2 | Time 6.0058 sec | Valid Loss 1.4159 | Test Loss 1.4766
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s3.pt
+--------------------------------------------------
+Epoch  3 | Time 5.9337 sec | Valid Loss 1.4150 | Test Loss 1.4780
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s3.pt
+--------------------------------------------------
+Epoch  4 | Time 6.0676 sec | Valid Loss 1.4142 | Test Loss 1.4761
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s3.pt
+--------------------------------------------------
+Epoch  5 | Time 5.9651 sec | Valid Loss 1.4169 | Test Loss 1.4628
+--------------------------------------------------
+--------------------------------------------------
+Epoch  6 | Time 6.0257 sec | Valid Loss 1.4278 | Test Loss 1.4565
+--------------------------------------------------
+--------------------------------------------------
+Epoch  7 | Time 6.0472 sec | Valid Loss 1.4241 | Test Loss 1.4271
+--------------------------------------------------
+--------------------------------------------------
+Epoch  8 | Time 6.0120 sec | Valid Loss 1.4234 | Test Loss 1.4363
+--------------------------------------------------
+--------------------------------------------------
+Epoch  9 | Time 6.0152 sec | Valid Loss 1.4097 | Test Loss 1.4221
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s3.pt
+--------------------------------------------------
+Epoch 10 | Time 5.9252 sec | Valid Loss 1.4224 | Test Loss 1.4355
+--------------------------------------------------
+--------------------------------------------------
+Epoch 11 | Time 5.8949 sec | Valid Loss 1.3867 | Test Loss 1.3222
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s3.pt
+--------------------------------------------------
+Epoch 12 | Time 5.9199 sec | Valid Loss 1.2722 | Test Loss 1.3473
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s3.pt
+--------------------------------------------------
+Epoch 13 | Time 5.9802 sec | Valid Loss 1.2726 | Test Loss 1.2805
+--------------------------------------------------
+--------------------------------------------------
+Epoch 14 | Time 6.0176 sec | Valid Loss 1.2833 | Test Loss 1.2515
+--------------------------------------------------
+--------------------------------------------------
+Epoch 15 | Time 5.9373 sec | Valid Loss 1.2076 | Test Loss 1.2819
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s3.pt
+--------------------------------------------------
+Epoch 16 | Time 5.9496 sec | Valid Loss 1.2316 | Test Loss 1.2670
+--------------------------------------------------
+--------------------------------------------------
+Epoch 17 | Time 5.9455 sec | Valid Loss 1.1446 | Test Loss 1.2448
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s3.pt
+--------------------------------------------------
+Epoch 18 | Time 5.9135 sec | Valid Loss 1.1736 | Test Loss 1.2899
+--------------------------------------------------
+--------------------------------------------------
+Epoch 19 | Time 6.0939 sec | Valid Loss 1.2078 | Test Loss 1.2296
+--------------------------------------------------
+--------------------------------------------------
+Epoch 20 | Time 5.9743 sec | Valid Loss 1.2382 | Test Loss 1.2337
+--------------------------------------------------
+--------------------------------------------------
+Epoch 21 | Time 6.0036 sec | Valid Loss 1.2295 | Test Loss 1.2164
+--------------------------------------------------
+--------------------------------------------------
+Epoch 22 | Time 6.0279 sec | Valid Loss 1.1308 | Test Loss 1.2477
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s3.pt
+--------------------------------------------------
+Epoch 23 | Time 5.9608 sec | Valid Loss 1.2432 | Test Loss 1.1926
+--------------------------------------------------
+--------------------------------------------------
+Epoch 24 | Time 6.0054 sec | Valid Loss 1.1828 | Test Loss 1.2838
+--------------------------------------------------
+--------------------------------------------------
+Epoch 25 | Time 6.0403 sec | Valid Loss 1.1661 | Test Loss 1.2553
+--------------------------------------------------
+--------------------------------------------------
+Epoch 26 | Time 5.9322 sec | Valid Loss 1.1688 | Test Loss 1.2841
+--------------------------------------------------
+--------------------------------------------------
+Epoch 27 | Time 6.0218 sec | Valid Loss 1.1951 | Test Loss 1.2859
+--------------------------------------------------
+--------------------------------------------------
+Epoch 28 | Time 5.9901 sec | Valid Loss 1.1651 | Test Loss 1.2889
+--------------------------------------------------
+--------------------------------------------------
+Epoch 29 | Time 5.9758 sec | Valid Loss 1.1693 | Test Loss 1.2995
+--------------------------------------------------
+--------------------------------------------------
+Epoch 30 | Time 5.9867 sec | Valid Loss 1.2020 | Test Loss 1.2837
+--------------------------------------------------
+--------------------------------------------------
+Epoch 31 | Time 6.0298 sec | Valid Loss 1.1613 | Test Loss 1.3076
+--------------------------------------------------
+--------------------------------------------------
+Epoch 32 | Time 5.9213 sec | Valid Loss 1.1522 | Test Loss 1.3023
+--------------------------------------------------
+--------------------------------------------------
+Epoch 33 | Time 5.9508 sec | Valid Loss 1.1185 | Test Loss 1.2767
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s3.pt
+--------------------------------------------------
+Epoch 34 | Time 6.0179 sec | Valid Loss 1.2132 | Test Loss 1.2950
+--------------------------------------------------
+--------------------------------------------------
+Epoch 35 | Time 5.9418 sec | Valid Loss 1.1445 | Test Loss 1.2292
+--------------------------------------------------
+--------------------------------------------------
+Epoch 36 | Time 6.0539 sec | Valid Loss 1.2123 | Test Loss 1.3264
+--------------------------------------------------
+--------------------------------------------------
+Epoch 37 | Time 5.9941 sec | Valid Loss 1.2332 | Test Loss 1.2653
+--------------------------------------------------
+--------------------------------------------------
+Epoch 38 | Time 5.9900 sec | Valid Loss 1.2108 | Test Loss 1.3155
+--------------------------------------------------
+--------------------------------------------------
+Epoch 39 | Time 5.9907 sec | Valid Loss 1.2004 | Test Loss 1.2420
+--------------------------------------------------
+--------------------------------------------------
+Epoch 40 | Time 6.0394 sec | Valid Loss 1.0950 | Test Loss 1.3097
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s3.pt
+MAE:  1.1937373
+Correlation Coefficient:  0.49906963743251526
+mult_acc_7:  0.22707423580786026
+mult_acc_5:  0.29694323144104806
+F1 score:  0.7337853681446173
+Accuracy:  0.7268518518518519

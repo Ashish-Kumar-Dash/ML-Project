@@ -2,6 +2,30 @@
 
 Diagnosing and repairing the generation module of **MPLMM** ([Guo, Jin & Zhao, ACL 2024](https://aclanthology.org/2024.acl-long.94)).
 
+## Current status (December 2026)
+
+The released MPLMM code does not reproduce the paper's MOSI number. Upstream training loop, code unmodified apart from runtime shims, Kaggle Tesla T4, 5 seeds, six-case forced mean Acc-2 on test (paper: **72.14**):
+
+| setting | six-case | text-absent cases | text-present cases |
+|---|---|---|---|
+| paper's stated settings (30 epochs) | 60.61 ± 2.27 | 44.89 | 76.33 |
+| README command (40 epochs) | 62.05 ± 2.74 | 47.14 | 76.96 |
+| 200 epochs | 64.97 ± 1.46 | 51.67 | 78.27 |
+
+At the paper's settings, removing the generator (all 9 time-mixers output zero), replacing it with fixed pooling, or repairing the dead missing-type prompt changes nothing detectable (exact p ≥ 0.46). The bypass control at 200 epochs is running. Details, raw JSON, logs and tests: [`results/kaggle_t4/`](results/kaggle_t4/README.md).
+
+### Where things are
+
+| looking for | go to |
+|---|---|
+| current reproduction evidence (released code) | [`results/kaggle_t4/`](results/kaggle_t4/README.md), produced by [`kaggle/`](kaggle/README.md) |
+| every finding with its evidence file | [`RUNS_FINDINGS_EVIDENCE.md`](RUNS_FINDINGS_EVIDENCE.md) |
+| data, upstream commit and backbone hashes | [`docs/PROVENANCE.md`](docs/PROVENANCE.md), `data/SHA256SUMS`, `pretrained/*.sha256` |
+| end-term course report and correction note (LaTeX) | [`docs/endterm/`](docs/endterm/) |
+| fork-loop experiments (length ladder, arms A-D, CLIP), RTX 3060 | `runs/`, `runs_e200/`, `runs_e200_native_v2/`, `results/` |
+
+The end-term report (`docs/endterm/report/`) was written before the Kaggle reruns: where it says the released defaults were never run, or cites the single 67.51% run, the Kaggle grid supersedes it. The correction note's `.tex` already carries the Kaggle numbers. Both PDFs are older than their corrected `.tex` sources (they still contain the retracted 57.55% figure) and need rebuilding. Numbers from our own loop (`run.py`, `lenmod/trainer.py`) are not comparable with upstream-loop numbers.
+
 ---
 
 ## 1. The Core Finding: Quadratic Parameter Explosion
@@ -93,7 +117,13 @@ Using [`tools/benchmark_epoch_timing.py`](tools/benchmark_epoch_timing.py), we t
 
 ```text
 ├── docs/
-│   └── PROVENANCE.md              # SHA-256 hashes for datasets, backbones, and upstream code
+│   ├── PROVENANCE.md              # SHA-256 hashes for datasets, backbones, and upstream code
+│   └── endterm/                   # End-term report and correction note (LaTeX sources, PDFs)
+├── kaggle/                        # Released-code grid on Kaggle: run_upstream.py, run_grid.py, summarize.py, analyze.py
+├── results/
+│   ├── kaggle_t4/                 # Released-code reproduction results (runs.csv, raw JSON, logs)
+│   └── ...                        # Fork-loop audits, ladders, CLIP and CKA results
+├── runs/, runs_e200*/             # Fork-loop run directories (RTX 3060)
 ├── data/
 │   ├── SHA256SUMS                 # Data verification checksums
 │   └── ladder/                    # Pooled ladder rungs (l50, l100, l200, native)
@@ -105,10 +135,11 @@ Using [`tools/benchmark_epoch_timing.py`](tools/benchmark_epoch_timing.py), we t
 │   ├── operator.py                # LengthInvariant operator & swap_time_mixers
 │   ├── trainer.py                 # Single-GPU fit, evaluate, and eval_cases loops
 │   └── transfer.py                # Safe backbone weight transfer and parameter freezing
-├── pretrained/
-│   └── mosei.pt                   # Pretrained MOSEI aligned backbone checkpoint
+├── pretrained/                    # MOSEI backbones (not in git; hashes in *.sha256)
+│   ├── mosei.pt                   # RTX 3060 backbone, used by run.py and the tests
+│   └── mosei_kaggle_t4.pt         # Kaggle T4 backbone, used by results/kaggle_t4
 ├── runs/                          # JSON results tracking upstream commit hash
-├── tests/                         # Pytest / Unittest test suite (21 tests passing)
+├── tests/                         # Pytest suite (35 tests; several need the data files, pretrained/mosei.pt or CUDA)
 │   ├── test_dead_prompts.py       # Zero-gradient trap verification on upstream prompts
 │   ├── test_forward.py            # Forward pass across missing codes 0 to 6
 │   ├── test_hooks.py              # Generation hook capture and CKA property tests
@@ -169,7 +200,7 @@ python run.py --variant invariant --data_path data/ladder/mosi_data_noalign_l200
 
 - [x] Parameter audit analytical derivation and verification (`tools/count_params.py`)
 - [x] Pretrained MOSEI aligned backbone (`runs/mosei_pretrain/RUN_RECORD.md`, `pretrained/mosei.pt`)
-- [x] Baseline reproduction gate on aligned MOSI (`runs/mosi_gate/GATE_RECORD.md`)
+- [x] Baseline reproduction gate on aligned MOSI (`runs/mosi_gate/GATE_RECORD.md`; missed, superseded by `results/kaggle_t4/`)
 - [x] Dead-prompt mathematical finding verification (`tests/test_dead_prompts.py`)
 - [x] Runtime-adapted single-GPU trainer with gradient accumulation (`lenmod/trainer.py`)
 - [x] Length-invariant cross-attention operator implementation (`lenmod/operator.py`)
@@ -178,6 +209,8 @@ python run.py --variant invariant --data_path data/ladder/mosi_data_noalign_l200
 - [x] 12 GB GPU OOM empirical proof and batch 16 sizing (`tools/measure_peak_memory.py`)
 - [x] Sequence ladder training duration pricing benchmark across 4 lengths (`tools/benchmark_epoch_timing.py`)
 - [x] Experimental validation across aligned, unaligned, and ladder datasets (`runs/`)
+- [x] Released-code reproduction grid, 5 seeds, three configs; P `released` reproduced exactly in a second session (`results/kaggle_t4/`)
+- [ ] Generator bypass at 200 epochs (running)
 
 ---
 

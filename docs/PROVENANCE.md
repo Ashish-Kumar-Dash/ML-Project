@@ -53,6 +53,13 @@ MOSEI audio contains `-inf` values; MulT's loader zeroes them (`src/dataset.py` 
 - **SHA-256:** `6a29d2c399d977a91624a0d9f68bda7571c3f824bdbbf2c3ff794c37ef841de6`
 - **Size:** 4,614,123 bytes
 
+### Kaggle T4 backbone (used by `results/kaggle_t4/`)
+
+- **Path (local copy, not in git):** `pretrained/mosei_kaggle_t4.pt`; hash file `pretrained/mosei_kaggle_t4.pt.sha256`
+- **Source:** upstream README MOSEI command via `kaggle/run_upstream.py --arm released` (main.py defaults: 40 epochs, batch 64, lr 1e-3, seed 666), Tesla T4. Log: `results/kaggle_t4/session2/pretrain.log`.
+- **SHA-256:** `c6533624bc2d76f252c21ceb4da63746bf26a630d9f4bdb3472ca28e92b5baa0` (session 2). Session 1's file had `06fca237ef261e5a696aa0a000272415b4f209fda570049b8653e38c41f2db11` and was lost in a Kaggle restart; both are 4,614,123 bytes and print the same final evaluation to 16 digits.
+- Not interchangeable with `pretrained/mosei.pt` above (different machine and loop); do not mix results from the two.
+
 ## Sequence Ladder Provenance
 
 Resampled unaligned MOSI features generated via uniform temporal average pooling (`data/ladder/`):

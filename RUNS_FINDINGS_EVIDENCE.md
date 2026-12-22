@@ -1,7 +1,7 @@
 # Comprehensive Empirical Run Records & Evidence Ledger
 ## MPLMM Diagnostic Audit, Factorial Evaluation, and Length-Invariant Repair (CS550 / DSL-501)
 
-*Repository: `ML-Project` | Workstation GPU: NVIDIA GeForce RTX 3060 (12 GiB VRAM)*  
+*Repository: `ML-Project` | Workstation GPU: NVIDIA GeForce RTX 3060 (12 GiB VRAM); released-code reruns: Kaggle Tesla T4 ([`results/kaggle_t4/`](results/kaggle_t4/))*  
 *Upstream Base: `zrguo/MPLMM` at commit `c6f8d18` (read-only submodule in `third_party/MPLMM`)*  
 *Evaluation Metric: **Six-Case Forced Mean Acc-2** on the 686-sample CMU-MOSI test set (excluding complete data) unless explicitly specified.*  
 *Statistical Precision: At $n = 686$, single-sample resolution is $0.146\%$; binomial standard error floor is $1.91\%$. For $n = 3$ vs $3$ seeds, the minimum possible two-sided exact permutation $p$-value is $0.10$.*
@@ -35,7 +35,7 @@ This document establishes the empirical proof, raw run records, log excerpts, an
 flowchart TD
     subgraph UpstreamAudit ["Phase 1: Upstream Implementation Audit"]
         H1["H1: Missing-Type Prompt Dead Trap<br><b>(48 tokens inert in 55/55 runs)</b>"]
-        H2["H2: Baseline Non-Reproduction<br><b>(67.51% vs 72.14%; code faults located)</b>"]
+        H2["H2: Baseline Non-Reproduction<br><b>(released code, 5 seeds: 60.61% at paper settings, 64.97% at 200 epochs vs 72.14%)</b>"]
         H3["H3: Quadratic Parameter Explosion<br><b>(1.12M params at native = 104% backbone)</b>"]
     end
 
@@ -70,7 +70,7 @@ flowchart TD
 | SOP Commitment | Delivered? | Ground-Truth Evidence / Artifact Location | Key Result Summary |
 |---|:---:|---|---|
 | **Q1 Structural Scaling** | **Yes** | [`results/param_audit.txt`](results/param_audit.txt), [`results/receptive_field.txt`](results/receptive_field.txt) | Exact closed form confirmed against instantiated models; dense weights tie directly to sequence length, exploding to 1,115,666 params ($104.2\%$ of backbone) at native unaligned length. |
-| **Reproduction Gate ($72.14\% \pm 2$)** | **No** | [`runs/mosi_gate/GATE_RECORD.md`](runs/mosi_gate/GATE_RECORD.md), [`runs/mosi_bs64_e200/eval.log`](runs/mosi_bs64_e200/eval.log) | Six-case mean $67.51\%$, 4.63 pts below the paper; gap unexplained. Released defaults were not run unchanged. |
+| **Reproduction Gate ($72.14\% \pm 2$)** | **No** | [`results/kaggle_t4/`](results/kaggle_t4/); earlier single runs: [`runs/mosi_gate/GATE_RECORD.md`](runs/mosi_gate/GATE_RECORD.md), [`runs/mosi_bs64_e200/eval.log`](runs/mosi_bs64_e200/eval.log) | Released code in the upstream loop, 5 seeds, six-case mean: $60.61 \pm 2.27$ at the paper's 30 epochs, $62.05 \pm 2.74$ with the README command (40 epochs), $64.97 \pm 1.46$ at 200 epochs. Earlier single run (command not recorded): $67.51\%$. |
 | **Dead-Prompt Repair** | **Mechanism Only** | [`results/dead_prompt_repair.txt`](results/dead_prompt_repair.txt), [`tools/verify_dead_prompt_repair.py`](tools/verify_dead_prompt_repair.py) | Mathematical zero-gradient trap proven. Re-initialization with $\mathcal{N}(0, 0.02)$ restores non-zero gradients at step 2 (max displacement 0.029, output shift 0.953). |
 | **Q2 Diagnostic Ladder ($L1 \to L2' \to L2$)** | **Partly (Vision Only)** | [`results/clip_extractor_results.md`](results/clip_extractor_results.md), [`results/clip_rungs_runs.csv`](results/clip_rungs_runs.csv) | Real OpenAI CLIP ViT-B/32 extracted across all 2,199 clips. Audio stays COVAREP (wav2vec2 not extracted). Synthetic $L2$ repurposed as noise stressor. |
 | **Sequence Length Ladder ($50/100/200/\text{Native}$)** | **Yes** | [`results/pool_ladder.txt`](results/pool_ladder.txt), [`results/fidelity_audit.json`](results/fidelity_audit.json) | 18 converged 200-epoch runs across $L50, L100, L200$ plus 6 box native runs and 6 second-machine native runs ($n = 6 \text{ vs } 6$). |
@@ -78,8 +78,8 @@ flowchart TD
 | **Operator Ablations at $\ell = 200$** | **Yes** | [`results/arms_abcd_l200.csv`](results/arms_abcd_l200.csv), [`results/arms_cd_l200.md`](results/arms_cd_l200.md) | Evaluated Arms A (Dense), B (Invariant), C (Random-Init Frozen Dense), and D (Zero-Param Fixed Average Pool). Fixed pool matches dense baseline ($+0.33$, $p=0.82$). |
 | **Primary Metric $G$: Generation Fidelity** | **Yes (Corrected)** | [`results/fidelity_audit.json`](results/fidelity_audit.json), [`results/intermodal_cka.json`](results/intermodal_cka.json) | Demonstrated that logged CKA fidelity ($0.32$ vs $0.15$) is driven by left-padding alignment ($0.58$ vs $0.25$ correlation to padding mask). Real-frame CKA is $0.02$. |
 | **Primary Metric $M$: Margin over Backbone** | **No** | N/A | Excluded to prioritize real-data CLIP extraction and 200-epoch convergence grids. |
-| **Generator-Bypassed Complete Control** | **No** | N/A | Additive complete-data validation selection (`--valid_drop_rate 0.0`) implemented, but true generator-bypassed training was not run. |
-| **Replication Sample Size** | **$n = 3$ Seeds** | [`runs_e200/`](runs_e200/) | SOP pre-registered fallback to 3 seeds executed across all 200-epoch factorial grids. |
+| **Generator-Bypassed Control** | **Partly** | [`results/kaggle_t4/`](results/kaggle_t4/) | Zeroing all 9 time-mixers (`--arm bypass`) at the paper's settings matches the released code ($60.72$ vs $60.61$, exact $p = 0.96$, 5 seeds). The same control at 200 epochs is pending. |
+| **Replication Sample Size** | **$n = 3$ / $n = 5$ Seeds** | [`runs_e200/`](runs_e200/), [`results/kaggle_t4/`](results/kaggle_t4/) | SOP pre-registered fallback to 3 seeds executed across all 200-epoch fork-loop grids; the Kaggle released-code grid uses 5 seeds. |
 | **Real CLIP Extractor & Merge Utility** | **Yes** | [`lenmod/extractors/clip_extractor.py`](lenmod/extractors/clip_extractor.py), [`tools/merge_multimodal_features.py`](tools/merge_multimodal_features.py) | Extracted 2,199 MP4 clips in 1,079s with 0 failures; verified against OpenAI reference at cosine $0.99886$. |
 
 ---
@@ -140,7 +140,12 @@ Evaluated on aligned CMU-MOSI ($50/50/50$, $d_a=5, d_v=20, d_l=300$):
 | **Released Upstream Defaults** | 40 | 64 | 10 | 0.6 | not run | not run | — | none |
 | **Gate run (split fix)**, random missing case per sample, *not* the six-case mean | 40 | 64 | 10 | 0.7 | $68.06\%$ | $69.82\%$ | not comparable | `runs/mosi_gate/GATE_RECORD.md` |
 | **200-epoch run**, six-case mean (launch command not recorded) | 200 | 64 | 30 | 0.7 | — | **$67.51\%$** | **$-4.63$** | `runs/mosi_bs64_e200/eval.log` |
+| **Released code, paper settings (P)**, six-case mean, 5 seeds | 30 | 64 | 10 | 0.7 | $68.52\%$ | **$60.61 \pm 2.27\%$** | **$-11.53$** | `results/kaggle_t4/` |
+| **Released code, README command (R)**, six-case mean, 5 seeds | 40 | 64 | 10 | 0.7 | $68.80\%$ | **$62.05 \pm 2.74\%$** | **$-10.09$** | `results/kaggle_t4/` |
+| **Released code, 200 epochs (E)**, six-case mean, 5 seeds | 200 | 64 | 30 | 0.7 | $70.09\%$ | **$64.97 \pm 1.46\%$** | **$-7.17$** | `results/kaggle_t4/` |
 | **Published MPLMM Paper** | 30 | 64 | — | 0.7 | — | **$72.14\%$** | **$0.00\%$** | Guo et al. (ACL 2024) |
+
+The P, R and E rows supersede the single runs above: the released code with runtime shims only (`kaggle/run_upstream.py`), every command logged, 5 seeds, and the P `released` runs reproduced exactly in a second Kaggle session. Their "Valid Acc-2" is what upstream prints (validation split, random missing case per sample).
 
 ### 4.3. Backbone Integrity Check
 To verify that the underlying backbone was not corrupt:
@@ -150,6 +155,7 @@ To verify that the underlying backbone was not corrupt:
 - **Deficit Localization**: In `runs/mosi_bs64_e200/eval.log`, the deficit is heavily concentrated in text-absent cases:
   - Text-present missing cases (Cases 1, 2, 5): Mean = **$77.85\%$** ($-2.82$ pts vs paper's $\sim 80.67\%$).
   - Text-absent missing cases (Cases 0, 3, 4): Mean = **$57.17\%$** ($-6.45$ pts vs paper's $\sim 63.62\%$).
+- Same split in the 5-seed released-code E runs (`results/kaggle_t4/`): text-present $78.27\%$ ($-2.40$), text-absent $51.67\%$ ($-11.95$), below the $57.77\%$ of always predicting the larger class.
 
 ---
 
@@ -390,11 +396,13 @@ where $U$ is an orthonormal projection and $Z \sim \mathcal{N}(0, 0.8)$ is tempo
     - Dense Baseline: $68.57\% \to 67.78\% \to 67.58\%$
     - Invariant Operator: $66.41\% \to 66.87\% \to 66.67\%$
   - **Empirical Hardware Spread**: Bounded at **$\sim 1.0$ accuracy point**. Single-run differences $<1.0\%$ cannot be distinguished from GPU kernel accumulation jitter.
+- Upstream loop on Kaggle: the 5 P `released` runs from two separate sessions (backbone re-pretrained in between) are identical to the 4 decimals recorded (`results/kaggle_t4/README.md`).
 
 ### 13.3. Training Epoch Budget Impact
 - Evaluating 200 vs. 40 epochs across 14 seed-matched cells:
   $$\Delta_{\text{mean}} = \mathbf{+0.67\%} \quad (p = 0.17, \text{Not Statistically Significant})$$
 - Refutes the preliminary hypothesis that 40 epochs truncated convergence by 7 points (the gap was driven by the loop difference).
+- This holds for our fork loop only. In the upstream loop (`results/kaggle_t4/`, 5 seeds) training length does matter: 200 epochs beats the paper's 30 by $+4.36$ (exact $p = 0.0079$), and the best-validation epoch of the 200-epoch runs is 55 to 152.
 
 ---
 
@@ -418,6 +426,7 @@ where $U$ is an orthonormal projection and $Z \sim \mathcal{N}(0, 0.8)$ is tempo
 ## 15. Master File & Artifact Evidence Index
 
 ### Results Tables & Data Ledgers
+- [`results/kaggle_t4/`](results/kaggle_t4/): released-code reproduction grid on Kaggle T4 (P/R/E configs; released, repair_mtp, pool, bypass arms; 5 seeds), raw JSON and logs; see its README.
 - [`results/arms_abcd_l200.csv`](results/arms_abcd_l200.csv): Full 12-run per-case evaluation table for Arms A, B, C, D at $\ell=200$.
 - [`results/arms_cd_l200.md`](results/arms_cd_l200.md): Statistical significance write-up for the $\ell=200$ operator ablation.
 - [`results/clip_extractor_results.md`](results/clip_extractor_results.md): End-term real CLIP ViT-B/32 build, verification, and results report.
@@ -441,8 +450,10 @@ where $U$ is an orthonormal projection and $Z \sim \mathcal{N}(0, 0.8)$ is tempo
 - [`lenmod/transfer.py`](lenmod/transfer.py): Selective state-dict transfer excluding dataset-specific projections.
 - [`lenmod/extractors/clip_extractor.py`](lenmod/extractors/clip_extractor.py): Verified OpenAI CLIP ViT-B/32 feature extractor.
 - [`run.py`](run.py): 7-step build-order experiment runner.
+- [`kaggle/`](kaggle/): released-code grid (`run_upstream.py`, `run_grid.py`), `summarize.py`, `analyze.py` (exact tests); steps in `kaggle/README.md`.
+- [`tools/eval_upstream_ckpt.py`](tools/eval_upstream_ckpt.py): scores an upstream checkpoint three ways (shipped, test random, six-case forced).
 
-### Test Automation Suite (27 Passing Tests)
+### Test Automation Suite (35 Tests; several need the data files, `pretrained/mosei.pt` or CUDA)
 - [`tests/test_dead_prompts.py`](tests/test_dead_prompts.py): Proves missing-type prompt initialization bug.
 - [`tests/test_operator.py`](tests/test_operator.py): Asserts exact parameter constancy ($46,980$) across sequence lengths.
 - [`tests/test_hooks.py`](tests/test_hooks.py): Asserts CKA mathematical symmetry and hook capture fidelity.

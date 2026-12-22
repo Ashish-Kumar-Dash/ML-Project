@@ -1,0 +1,461 @@
+/usr/local/lib/python3.13/dist-packages/torch/__init__.py:1324: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at /pytorch/torch/csrc/tensor/python_tensor.cpp:434.)
+  _C._set_default_tensor_type(t)
+Epoch  1 | Batch  30/254 | Time/Batch(ms) 292.86 | Train Loss 1.0410
+Epoch  1 | Batch  60/254 | Time/Batch(ms) 159.77 | Train Loss 1.0875
+Epoch  1 | Batch  90/254 | Time/Batch(ms) 159.73 | Train Loss 0.9506
+Epoch  1 | Batch 120/254 | Time/Batch(ms) 160.76 | Train Loss 0.9239
+Epoch  1 | Batch 150/254 | Time/Batch(ms) 160.38 | Train Loss 0.6799
+Epoch  1 | Batch 180/254 | Time/Batch(ms) 159.60 | Train Loss 0.7016
+Epoch  1 | Batch 210/254 | Time/Batch(ms) 161.13 | Train Loss 0.7202
+Epoch  1 | Batch 240/254 | Time/Batch(ms) 158.85 | Train Loss 0.6682
+--------------------------------------------------
+Epoch  1 | Time 50.6712 sec | Valid Loss 0.7464 | Test Loss 0.8148
+--------------------------------------------------
+Saved model at /kaggle/working/out/mosei.pt
+Epoch  2 | Batch  30/254 | Time/Batch(ms) 165.97 | Train Loss 0.9907
+Epoch  2 | Batch  60/254 | Time/Batch(ms) 161.22 | Train Loss 1.0248
+Epoch  2 | Batch  90/254 | Time/Batch(ms) 160.66 | Train Loss 0.9973
+Epoch  2 | Batch 120/254 | Time/Batch(ms) 160.89 | Train Loss 0.9076
+Epoch  2 | Batch 150/254 | Time/Batch(ms) 160.19 | Train Loss 0.6447
+Epoch  2 | Batch 180/254 | Time/Batch(ms) 159.46 | Train Loss 0.6568
+Epoch  2 | Batch 210/254 | Time/Batch(ms) 158.18 | Train Loss 0.6748
+Epoch  2 | Batch 240/254 | Time/Batch(ms) 161.82 | Train Loss 0.6329
+--------------------------------------------------
+Epoch  2 | Time 46.8461 sec | Valid Loss 0.7188 | Test Loss 0.7961
+--------------------------------------------------
+Saved model at /kaggle/working/out/mosei.pt
+Epoch  3 | Batch  30/254 | Time/Batch(ms) 165.91 | Train Loss 0.9412
+Epoch  3 | Batch  60/254 | Time/Batch(ms) 162.41 | Train Loss 0.9398
+Epoch  3 | Batch  90/254 | Time/Batch(ms) 160.20 | Train Loss 0.8126
+Epoch  3 | Batch 120/254 | Time/Batch(ms) 159.50 | Train Loss 0.8389
+Epoch  3 | Batch 150/254 | Time/Batch(ms) 162.56 | Train Loss 0.6191
+Epoch  3 | Batch 180/254 | Time/Batch(ms) 161.47 | Train Loss 0.6057
+Epoch  3 | Batch 210/254 | Time/Batch(ms) 159.88 | Train Loss 0.6331
+Epoch  3 | Batch 240/254 | Time/Batch(ms) 160.04 | Train Loss 0.5991
+--------------------------------------------------
+Epoch  3 | Time 46.9601 sec | Valid Loss 0.7019 | Test Loss 0.7649
+--------------------------------------------------
+Saved model at /kaggle/working/out/mosei.pt
+Epoch  4 | Batch  30/254 | Time/Batch(ms) 166.64 | Train Loss 0.8804
+Epoch  4 | Batch  60/254 | Time/Batch(ms) 160.73 | Train Loss 0.8478
+Epoch  4 | Batch  90/254 | Time/Batch(ms) 160.93 | Train Loss 0.7939
+Epoch  4 | Batch 120/254 | Time/Batch(ms) 159.46 | Train Loss 0.7940
+Epoch  4 | Batch 150/254 | Time/Batch(ms) 162.18 | Train Loss 0.5962
+Epoch  4 | Batch 180/254 | Time/Batch(ms) 160.57 | Train Loss 0.5940
+Epoch  4 | Batch 210/254 | Time/Batch(ms) 161.27 | Train Loss 0.6001
+Epoch  4 | Batch 240/254 | Time/Batch(ms) 159.96 | Train Loss 0.6015
+--------------------------------------------------
+Epoch  4 | Time 47.1249 sec | Valid Loss 0.6666 | Test Loss 0.7217
+--------------------------------------------------
+Saved model at /kaggle/working/out/mosei.pt
+Epoch  5 | Batch  30/254 | Time/Batch(ms) 169.05 | Train Loss 0.8458
+Epoch  5 | Batch  60/254 | Time/Batch(ms) 162.33 | Train Loss 0.8351
+Epoch  5 | Batch  90/254 | Time/Batch(ms) 163.70 | Train Loss 0.7642
+Epoch  5 | Batch 120/254 | Time/Batch(ms) 163.16 | Train Loss 0.7881
+Epoch  5 | Batch 150/254 | Time/Batch(ms) 164.10 | Train Loss 0.5964
+Epoch  5 | Batch 180/254 | Time/Batch(ms) 160.68 | Train Loss 0.5907
+Epoch  5 | Batch 210/254 | Time/Batch(ms) 163.39 | Train Loss 0.6281
+Epoch  5 | Batch 240/254 | Time/Batch(ms) 162.50 | Train Loss 0.6073
+--------------------------------------------------
+Epoch  5 | Time 47.4928 sec | Valid Loss 0.6691 | Test Loss 0.7271
+--------------------------------------------------
+Epoch  6 | Batch  30/254 | Time/Batch(ms) 167.04 | Train Loss 0.8662
+Epoch  6 | Batch  60/254 | Time/Batch(ms) 163.49 | Train Loss 0.7936
+Epoch  6 | Batch  90/254 | Time/Batch(ms) 161.69 | Train Loss 0.7601
+Epoch  6 | Batch 120/254 | Time/Batch(ms) 162.75 | Train Loss 0.7765
+Epoch  6 | Batch 150/254 | Time/Batch(ms) 159.69 | Train Loss 0.5821
+Epoch  6 | Batch 180/254 | Time/Batch(ms) 162.56 | Train Loss 0.5843
+Epoch  6 | Batch 210/254 | Time/Batch(ms) 161.22 | Train Loss 0.6007
+Epoch  6 | Batch 240/254 | Time/Batch(ms) 162.88 | Train Loss 0.5833
+--------------------------------------------------
+Epoch  6 | Time 47.3772 sec | Valid Loss 0.6584 | Test Loss 0.7125
+--------------------------------------------------
+Saved model at /kaggle/working/out/mosei.pt
+Epoch  7 | Batch  30/254 | Time/Batch(ms) 164.14 | Train Loss 0.8241
+Epoch  7 | Batch  60/254 | Time/Batch(ms) 161.42 | Train Loss 0.7826
+Epoch  7 | Batch  90/254 | Time/Batch(ms) 160.29 | Train Loss 0.7221
+Epoch  7 | Batch 120/254 | Time/Batch(ms) 165.38 | Train Loss 0.7729
+Epoch  7 | Batch 150/254 | Time/Batch(ms) 161.62 | Train Loss 0.5721
+Epoch  7 | Batch 180/254 | Time/Batch(ms) 162.37 | Train Loss 0.5807
+Epoch  7 | Batch 210/254 | Time/Batch(ms) 164.32 | Train Loss 0.5969
+Epoch  7 | Batch 240/254 | Time/Batch(ms) 162.80 | Train Loss 0.5792
+--------------------------------------------------
+Epoch  7 | Time 47.2596 sec | Valid Loss 0.6742 | Test Loss 0.7234
+--------------------------------------------------
+Epoch  8 | Batch  30/254 | Time/Batch(ms) 167.78 | Train Loss 0.7926
+Epoch  8 | Batch  60/254 | Time/Batch(ms) 159.86 | Train Loss 0.7887
+Epoch  8 | Batch  90/254 | Time/Batch(ms) 161.22 | Train Loss 0.7423
+Epoch  8 | Batch 120/254 | Time/Batch(ms) 160.99 | Train Loss 0.7497
+Epoch  8 | Batch 150/254 | Time/Batch(ms) 161.07 | Train Loss 0.5919
+Epoch  8 | Batch 180/254 | Time/Batch(ms) 159.95 | Train Loss 0.5700
+Epoch  8 | Batch 210/254 | Time/Batch(ms) 161.69 | Train Loss 0.5882
+Epoch  8 | Batch 240/254 | Time/Batch(ms) 157.75 | Train Loss 0.5796
+--------------------------------------------------
+Epoch  8 | Time 46.9130 sec | Valid Loss 0.6611 | Test Loss 0.7058
+--------------------------------------------------
+Epoch  9 | Batch  30/254 | Time/Batch(ms) 168.13 | Train Loss 0.7780
+Epoch  9 | Batch  60/254 | Time/Batch(ms) 161.86 | Train Loss 0.7715
+Epoch  9 | Batch  90/254 | Time/Batch(ms) 161.67 | Train Loss 0.7403
+Epoch  9 | Batch 120/254 | Time/Batch(ms) 162.47 | Train Loss 0.7544
+Epoch  9 | Batch 150/254 | Time/Batch(ms) 160.52 | Train Loss 0.5787
+Epoch  9 | Batch 180/254 | Time/Batch(ms) 162.22 | Train Loss 0.5723
+Epoch  9 | Batch 210/254 | Time/Batch(ms) 159.38 | Train Loss 0.5866
+Epoch  9 | Batch 240/254 | Time/Batch(ms) 164.00 | Train Loss 0.5716
+--------------------------------------------------
+Epoch  9 | Time 47.2551 sec | Valid Loss 0.6516 | Test Loss 0.6918
+--------------------------------------------------
+Saved model at /kaggle/working/out/mosei.pt
+Epoch 10 | Batch  30/254 | Time/Batch(ms) 165.58 | Train Loss 0.7543
+Epoch 10 | Batch  60/254 | Time/Batch(ms) 160.22 | Train Loss 0.7458
+Epoch 10 | Batch  90/254 | Time/Batch(ms) 158.64 | Train Loss 0.7060
+Epoch 10 | Batch 120/254 | Time/Batch(ms) 160.62 | Train Loss 0.7366
+Epoch 10 | Batch 150/254 | Time/Batch(ms) 162.28 | Train Loss 0.5730
+Epoch 10 | Batch 180/254 | Time/Batch(ms) 163.29 | Train Loss 0.5670
+Epoch 10 | Batch 210/254 | Time/Batch(ms) 160.25 | Train Loss 0.5854
+Epoch 10 | Batch 240/254 | Time/Batch(ms) 161.21 | Train Loss 0.5656
+--------------------------------------------------
+Epoch 10 | Time 47.0187 sec | Valid Loss 0.6350 | Test Loss 0.6709
+--------------------------------------------------
+Saved model at /kaggle/working/out/mosei.pt
+Epoch 11 | Batch  30/254 | Time/Batch(ms) 168.32 | Train Loss 0.7326
+Epoch 11 | Batch  60/254 | Time/Batch(ms) 165.10 | Train Loss 0.7436
+Epoch 11 | Batch  90/254 | Time/Batch(ms) 164.80 | Train Loss 0.7023
+Epoch 11 | Batch 120/254 | Time/Batch(ms) 160.60 | Train Loss 0.7107
+Epoch 11 | Batch 150/254 | Time/Batch(ms) 162.45 | Train Loss 0.5672
+Epoch 11 | Batch 180/254 | Time/Batch(ms) 160.92 | Train Loss 0.5684
+Epoch 11 | Batch 210/254 | Time/Batch(ms) 166.65 | Train Loss 0.5878
+Epoch 11 | Batch 240/254 | Time/Batch(ms) 164.55 | Train Loss 0.5647
+--------------------------------------------------
+Epoch 11 | Time 47.6978 sec | Valid Loss 0.6489 | Test Loss 0.6858
+--------------------------------------------------
+Epoch 12 | Batch  30/254 | Time/Batch(ms) 168.16 | Train Loss 0.7633
+Epoch 12 | Batch  60/254 | Time/Batch(ms) 160.71 | Train Loss 0.7201
+Epoch 12 | Batch  90/254 | Time/Batch(ms) 160.44 | Train Loss 0.6805
+Epoch 12 | Batch 120/254 | Time/Batch(ms) 158.82 | Train Loss 0.7069
+Epoch 12 | Batch 150/254 | Time/Batch(ms) 163.56 | Train Loss 0.5655
+Epoch 12 | Batch 180/254 | Time/Batch(ms) 163.30 | Train Loss 0.5649
+Epoch 12 | Batch 210/254 | Time/Batch(ms) 162.91 | Train Loss 0.5868
+Epoch 12 | Batch 240/254 | Time/Batch(ms) 159.14 | Train Loss 0.5648
+--------------------------------------------------
+Epoch 12 | Time 47.1903 sec | Valid Loss 0.6454 | Test Loss 0.6868
+--------------------------------------------------
+Epoch 13 | Batch  30/254 | Time/Batch(ms) 166.36 | Train Loss 0.7311
+Epoch 13 | Batch  60/254 | Time/Batch(ms) 163.35 | Train Loss 0.7249
+Epoch 13 | Batch  90/254 | Time/Batch(ms) 159.98 | Train Loss 0.7219
+Epoch 13 | Batch 120/254 | Time/Batch(ms) 162.85 | Train Loss 0.7017
+Epoch 13 | Batch 150/254 | Time/Batch(ms) 160.74 | Train Loss 0.5733
+Epoch 13 | Batch 180/254 | Time/Batch(ms) 161.98 | Train Loss 0.5649
+Epoch 13 | Batch 210/254 | Time/Batch(ms) 162.59 | Train Loss 0.5886
+Epoch 13 | Batch 240/254 | Time/Batch(ms) 162.66 | Train Loss 0.5588
+--------------------------------------------------
+Epoch 13 | Time 47.3276 sec | Valid Loss 0.6451 | Test Loss 0.6790
+--------------------------------------------------
+Epoch 14 | Batch  30/254 | Time/Batch(ms) 163.61 | Train Loss 0.7271
+Epoch 14 | Batch  60/254 | Time/Batch(ms) 161.94 | Train Loss 0.7191
+Epoch 14 | Batch  90/254 | Time/Batch(ms) 160.50 | Train Loss 0.7303
+Epoch 14 | Batch 120/254 | Time/Batch(ms) 163.13 | Train Loss 0.6914
+Epoch 14 | Batch 150/254 | Time/Batch(ms) 158.67 | Train Loss 0.5668
+Epoch 14 | Batch 180/254 | Time/Batch(ms) 163.86 | Train Loss 0.5578
+Epoch 14 | Batch 210/254 | Time/Batch(ms) 161.18 | Train Loss 0.5720
+Epoch 14 | Batch 240/254 | Time/Batch(ms) 160.54 | Train Loss 0.5592
+--------------------------------------------------
+Epoch 14 | Time 46.9677 sec | Valid Loss 0.6432 | Test Loss 0.6719
+--------------------------------------------------
+Epoch 15 | Batch  30/254 | Time/Batch(ms) 168.99 | Train Loss 0.7223
+Epoch 15 | Batch  60/254 | Time/Batch(ms) 162.55 | Train Loss 0.7140
+Epoch 15 | Batch  90/254 | Time/Batch(ms) 163.46 | Train Loss 0.6921
+Epoch 15 | Batch 120/254 | Time/Batch(ms) 161.08 | Train Loss 0.6955
+Epoch 15 | Batch 150/254 | Time/Batch(ms) 162.98 | Train Loss 0.5695
+Epoch 15 | Batch 180/254 | Time/Batch(ms) 162.13 | Train Loss 0.5529
+Epoch 15 | Batch 210/254 | Time/Batch(ms) 164.23 | Train Loss 0.5731
+Epoch 15 | Batch 240/254 | Time/Batch(ms) 162.29 | Train Loss 0.5659
+--------------------------------------------------
+Epoch 15 | Time 47.5551 sec | Valid Loss 0.6309 | Test Loss 0.6623
+--------------------------------------------------
+Saved model at /kaggle/working/out/mosei.pt
+Epoch 16 | Batch  30/254 | Time/Batch(ms) 170.95 | Train Loss 0.7143
+Epoch 16 | Batch  60/254 | Time/Batch(ms) 162.29 | Train Loss 0.7101
+Epoch 16 | Batch  90/254 | Time/Batch(ms) 161.10 | Train Loss 0.6762
+Epoch 16 | Batch 120/254 | Time/Batch(ms) 163.32 | Train Loss 0.6844
+Epoch 16 | Batch 150/254 | Time/Batch(ms) 162.53 | Train Loss 0.5504
+Epoch 16 | Batch 180/254 | Time/Batch(ms) 161.32 | Train Loss 0.5551
+Epoch 16 | Batch 210/254 | Time/Batch(ms) 164.01 | Train Loss 0.5693
+Epoch 16 | Batch 240/254 | Time/Batch(ms) 160.52 | Train Loss 0.5509
+--------------------------------------------------
+Epoch 16 | Time 47.3068 sec | Valid Loss 0.6341 | Test Loss 0.6650
+--------------------------------------------------
+Epoch 17 | Batch  30/254 | Time/Batch(ms) 167.90 | Train Loss 0.7018
+Epoch 17 | Batch  60/254 | Time/Batch(ms) 163.30 | Train Loss 0.7047
+Epoch 17 | Batch  90/254 | Time/Batch(ms) 158.72 | Train Loss 0.7235
+Epoch 17 | Batch 120/254 | Time/Batch(ms) 163.64 | Train Loss 0.6971
+Epoch 17 | Batch 150/254 | Time/Batch(ms) 161.54 | Train Loss 0.5657
+Epoch 17 | Batch 180/254 | Time/Batch(ms) 164.98 | Train Loss 0.5580
+Epoch 17 | Batch 210/254 | Time/Batch(ms) 162.43 | Train Loss 0.5705
+Epoch 17 | Batch 240/254 | Time/Batch(ms) 163.33 | Train Loss 0.5495
+--------------------------------------------------
+Epoch 17 | Time 47.4927 sec | Valid Loss 0.6342 | Test Loss 0.6595
+--------------------------------------------------
+Epoch 18 | Batch  30/254 | Time/Batch(ms) 168.22 | Train Loss 0.6910
+Epoch 18 | Batch  60/254 | Time/Batch(ms) 163.70 | Train Loss 0.6992
+Epoch 18 | Batch  90/254 | Time/Batch(ms) 161.36 | Train Loss 0.7087
+Epoch 18 | Batch 120/254 | Time/Batch(ms) 165.43 | Train Loss 0.7005
+Epoch 18 | Batch 150/254 | Time/Batch(ms) 162.15 | Train Loss 0.5644
+Epoch 18 | Batch 180/254 | Time/Batch(ms) 162.60 | Train Loss 0.5494
+Epoch 18 | Batch 210/254 | Time/Batch(ms) 161.40 | Train Loss 0.5646
+Epoch 18 | Batch 240/254 | Time/Batch(ms) 167.23 | Train Loss 0.5464
+--------------------------------------------------
+Epoch 18 | Time 47.7127 sec | Valid Loss 0.6231 | Test Loss 0.6475
+--------------------------------------------------
+Saved model at /kaggle/working/out/mosei.pt
+Epoch 19 | Batch  30/254 | Time/Batch(ms) 170.76 | Train Loss 0.6826
+Epoch 19 | Batch  60/254 | Time/Batch(ms) 160.90 | Train Loss 0.6918
+Epoch 19 | Batch  90/254 | Time/Batch(ms) 165.22 | Train Loss 0.7058
+Epoch 19 | Batch 120/254 | Time/Batch(ms) 164.36 | Train Loss 0.6869
+Epoch 19 | Batch 150/254 | Time/Batch(ms) 165.02 | Train Loss 0.5534
+Epoch 19 | Batch 180/254 | Time/Batch(ms) 160.16 | Train Loss 0.5470
+Epoch 19 | Batch 210/254 | Time/Batch(ms) 162.57 | Train Loss 0.5637
+Epoch 19 | Batch 240/254 | Time/Batch(ms) 158.40 | Train Loss 0.5605
+--------------------------------------------------
+Epoch 19 | Time 47.4660 sec | Valid Loss 0.6293 | Test Loss 0.6585
+--------------------------------------------------
+Epoch 20 | Batch  30/254 | Time/Batch(ms) 169.08 | Train Loss 0.6966
+Epoch 20 | Batch  60/254 | Time/Batch(ms) 166.99 | Train Loss 0.7125
+Epoch 20 | Batch  90/254 | Time/Batch(ms) 164.10 | Train Loss 0.6956
+Epoch 20 | Batch 120/254 | Time/Batch(ms) 161.66 | Train Loss 0.6849
+Epoch 20 | Batch 150/254 | Time/Batch(ms) 163.44 | Train Loss 0.5552
+Epoch 20 | Batch 180/254 | Time/Batch(ms) 163.88 | Train Loss 0.5489
+Epoch 20 | Batch 210/254 | Time/Batch(ms) 166.66 | Train Loss 0.5614
+Epoch 20 | Batch 240/254 | Time/Batch(ms) 163.28 | Train Loss 0.5456
+--------------------------------------------------
+Epoch 20 | Time 47.9928 sec | Valid Loss 0.6214 | Test Loss 0.6494
+--------------------------------------------------
+Saved model at /kaggle/working/out/mosei.pt
+Epoch 21 | Batch  30/254 | Time/Batch(ms) 166.06 | Train Loss 0.6809
+Epoch 21 | Batch  60/254 | Time/Batch(ms) 164.22 | Train Loss 0.6963
+Epoch 21 | Batch  90/254 | Time/Batch(ms) 161.74 | Train Loss 0.6818
+Epoch 21 | Batch 120/254 | Time/Batch(ms) 165.19 | Train Loss 0.6724
+Epoch 21 | Batch 150/254 | Time/Batch(ms) 163.79 | Train Loss 0.5470
+Epoch 21 | Batch 180/254 | Time/Batch(ms) 166.88 | Train Loss 0.5489
+Epoch 21 | Batch 210/254 | Time/Batch(ms) 161.60 | Train Loss 0.5559
+Epoch 21 | Batch 240/254 | Time/Batch(ms) 163.42 | Train Loss 0.5478
+--------------------------------------------------
+Epoch 21 | Time 47.7189 sec | Valid Loss 0.6331 | Test Loss 0.6639
+--------------------------------------------------
+Epoch 22 | Batch  30/254 | Time/Batch(ms) 164.91 | Train Loss 0.6769
+Epoch 22 | Batch  60/254 | Time/Batch(ms) 163.89 | Train Loss 0.6798
+Epoch 22 | Batch  90/254 | Time/Batch(ms) 162.59 | Train Loss 0.6917
+Epoch 22 | Batch 120/254 | Time/Batch(ms) 162.36 | Train Loss 0.6743
+Epoch 22 | Batch 150/254 | Time/Batch(ms) 161.30 | Train Loss 0.5472
+Epoch 22 | Batch 180/254 | Time/Batch(ms) 163.98 | Train Loss 0.5432
+Epoch 22 | Batch 210/254 | Time/Batch(ms) 162.68 | Train Loss 0.5517
+Epoch 22 | Batch 240/254 | Time/Batch(ms) 162.70 | Train Loss 0.5416
+--------------------------------------------------
+Epoch 22 | Time 47.4603 sec | Valid Loss 0.6285 | Test Loss 0.6633
+--------------------------------------------------
+Epoch 23 | Batch  30/254 | Time/Batch(ms) 169.25 | Train Loss 0.6760
+Epoch 23 | Batch  60/254 | Time/Batch(ms) 161.35 | Train Loss 0.6754
+Epoch 23 | Batch  90/254 | Time/Batch(ms) 164.20 | Train Loss 0.6778
+Epoch 23 | Batch 120/254 | Time/Batch(ms) 162.59 | Train Loss 0.6622
+Epoch 23 | Batch 150/254 | Time/Batch(ms) 163.57 | Train Loss 0.5527
+Epoch 23 | Batch 180/254 | Time/Batch(ms) 163.44 | Train Loss 0.5385
+Epoch 23 | Batch 210/254 | Time/Batch(ms) 163.65 | Train Loss 0.5542
+Epoch 23 | Batch 240/254 | Time/Batch(ms) 161.26 | Train Loss 0.5368
+--------------------------------------------------
+Epoch 23 | Time 47.6684 sec | Valid Loss 0.6316 | Test Loss 0.6649
+--------------------------------------------------
+Epoch 24 | Batch  30/254 | Time/Batch(ms) 170.48 | Train Loss 0.6741
+Epoch 24 | Batch  60/254 | Time/Batch(ms) 163.59 | Train Loss 0.6894
+Epoch 24 | Batch  90/254 | Time/Batch(ms) 164.05 | Train Loss 0.6974
+Epoch 24 | Batch 120/254 | Time/Batch(ms) 163.46 | Train Loss 0.6709
+Epoch 24 | Batch 150/254 | Time/Batch(ms) 162.96 | Train Loss 0.5356
+Epoch 24 | Batch 180/254 | Time/Batch(ms) 163.05 | Train Loss 0.5381
+Epoch 24 | Batch 210/254 | Time/Batch(ms) 165.38 | Train Loss 0.5548
+Epoch 24 | Batch 240/254 | Time/Batch(ms) 163.34 | Train Loss 0.5374
+--------------------------------------------------
+Epoch 24 | Time 47.9357 sec | Valid Loss 0.6273 | Test Loss 0.6534
+--------------------------------------------------
+Epoch 25 | Batch  30/254 | Time/Batch(ms) 169.40 | Train Loss 0.6760
+Epoch 25 | Batch  60/254 | Time/Batch(ms) 161.73 | Train Loss 0.6782
+Epoch 25 | Batch  90/254 | Time/Batch(ms) 163.31 | Train Loss 0.6358
+Epoch 25 | Batch 120/254 | Time/Batch(ms) 161.13 | Train Loss 0.6550
+Epoch 25 | Batch 150/254 | Time/Batch(ms) 159.21 | Train Loss 0.5441
+Epoch 25 | Batch 180/254 | Time/Batch(ms) 161.76 | Train Loss 0.5347
+Epoch 25 | Batch 210/254 | Time/Batch(ms) 162.12 | Train Loss 0.5541
+Epoch 25 | Batch 240/254 | Time/Batch(ms) 161.58 | Train Loss 0.5417
+--------------------------------------------------
+Epoch 25 | Time 47.3283 sec | Valid Loss 0.6332 | Test Loss 0.6547
+--------------------------------------------------
+Epoch 26 | Batch  30/254 | Time/Batch(ms) 167.33 | Train Loss 0.6768
+Epoch 26 | Batch  60/254 | Time/Batch(ms) 163.05 | Train Loss 0.6759
+Epoch 26 | Batch  90/254 | Time/Batch(ms) 162.24 | Train Loss 0.6834
+Epoch 26 | Batch 120/254 | Time/Batch(ms) 165.84 | Train Loss 0.6650
+Epoch 26 | Batch 150/254 | Time/Batch(ms) 162.68 | Train Loss 0.5469
+Epoch 26 | Batch 180/254 | Time/Batch(ms) 162.94 | Train Loss 0.5284
+Epoch 26 | Batch 210/254 | Time/Batch(ms) 161.88 | Train Loss 0.5472
+Epoch 26 | Batch 240/254 | Time/Batch(ms) 165.02 | Train Loss 0.5330
+--------------------------------------------------
+Epoch 26 | Time 47.7062 sec | Valid Loss 0.6465 | Test Loss 0.6725
+--------------------------------------------------
+Epoch 27 | Batch  30/254 | Time/Batch(ms) 166.43 | Train Loss 0.6723
+Epoch 27 | Batch  60/254 | Time/Batch(ms) 163.65 | Train Loss 0.6815
+Epoch 27 | Batch  90/254 | Time/Batch(ms) 158.87 | Train Loss 0.6707
+Epoch 27 | Batch 120/254 | Time/Batch(ms) 159.89 | Train Loss 0.6592
+Epoch 27 | Batch 150/254 | Time/Batch(ms) 160.35 | Train Loss 0.5373
+Epoch 27 | Batch 180/254 | Time/Batch(ms) 160.58 | Train Loss 0.5408
+Epoch 27 | Batch 210/254 | Time/Batch(ms) 161.89 | Train Loss 0.5452
+Epoch 27 | Batch 240/254 | Time/Batch(ms) 163.71 | Train Loss 0.5257
+--------------------------------------------------
+Epoch 27 | Time 47.0671 sec | Valid Loss 0.6263 | Test Loss 0.6462
+--------------------------------------------------
+Epoch 28 | Batch  30/254 | Time/Batch(ms) 167.02 | Train Loss 0.6614
+Epoch 28 | Batch  60/254 | Time/Batch(ms) 160.95 | Train Loss 0.6904
+Epoch 28 | Batch  90/254 | Time/Batch(ms) 161.20 | Train Loss 0.6471
+Epoch 28 | Batch 120/254 | Time/Batch(ms) 158.65 | Train Loss 0.6485
+Epoch 28 | Batch 150/254 | Time/Batch(ms) 162.38 | Train Loss 0.5359
+Epoch 28 | Batch 180/254 | Time/Batch(ms) 159.74 | Train Loss 0.5319
+Epoch 28 | Batch 210/254 | Time/Batch(ms) 163.46 | Train Loss 0.5460
+Epoch 28 | Batch 240/254 | Time/Batch(ms) 156.62 | Train Loss 0.5252
+--------------------------------------------------
+Epoch 28 | Time 46.8667 sec | Valid Loss 0.6307 | Test Loss 0.6547
+--------------------------------------------------
+Epoch 29 | Batch  30/254 | Time/Batch(ms) 165.31 | Train Loss 0.6672
+Epoch 29 | Batch  60/254 | Time/Batch(ms) 162.97 | Train Loss 0.6638
+Epoch 29 | Batch  90/254 | Time/Batch(ms) 160.17 | Train Loss 0.6536
+Epoch 29 | Batch 120/254 | Time/Batch(ms) 162.64 | Train Loss 0.6462
+Epoch 29 | Batch 150/254 | Time/Batch(ms) 160.25 | Train Loss 0.5364
+Epoch 29 | Batch 180/254 | Time/Batch(ms) 160.61 | Train Loss 0.5306
+Epoch 29 | Batch 210/254 | Time/Batch(ms) 159.71 | Train Loss 0.5389
+Epoch 29 | Batch 240/254 | Time/Batch(ms) 162.73 | Train Loss 0.5271
+--------------------------------------------------
+Epoch 29 | Time 47.0262 sec | Valid Loss 0.6164 | Test Loss 0.6378
+--------------------------------------------------
+Saved model at /kaggle/working/out/mosei.pt
+Epoch 30 | Batch  30/254 | Time/Batch(ms) 162.42 | Train Loss 0.6589
+Epoch 30 | Batch  60/254 | Time/Batch(ms) 159.76 | Train Loss 0.6616
+Epoch 30 | Batch  90/254 | Time/Batch(ms) 160.54 | Train Loss 0.6652
+Epoch 30 | Batch 120/254 | Time/Batch(ms) 160.76 | Train Loss 0.6497
+Epoch 30 | Batch 150/254 | Time/Batch(ms) 159.35 | Train Loss 0.5331
+Epoch 30 | Batch 180/254 | Time/Batch(ms) 161.80 | Train Loss 0.5338
+Epoch 30 | Batch 210/254 | Time/Batch(ms) 160.14 | Train Loss 0.5408
+Epoch 30 | Batch 240/254 | Time/Batch(ms) 159.26 | Train Loss 0.5312
+--------------------------------------------------
+Epoch 30 | Time 46.6469 sec | Valid Loss 0.6207 | Test Loss 0.6416
+--------------------------------------------------
+Epoch 31 | Batch  30/254 | Time/Batch(ms) 166.47 | Train Loss 0.6402
+Epoch 31 | Batch  60/254 | Time/Batch(ms) 158.81 | Train Loss 0.6824
+Epoch 31 | Batch  90/254 | Time/Batch(ms) 162.53 | Train Loss 0.6594
+Epoch 31 | Batch 120/254 | Time/Batch(ms) 161.40 | Train Loss 0.6609
+Epoch 31 | Batch 150/254 | Time/Batch(ms) 163.19 | Train Loss 0.5356
+Epoch 31 | Batch 180/254 | Time/Batch(ms) 161.96 | Train Loss 0.5320
+Epoch 31 | Batch 210/254 | Time/Batch(ms) 160.80 | Train Loss 0.5482
+Epoch 31 | Batch 240/254 | Time/Batch(ms) 156.99 | Train Loss 0.5336
+--------------------------------------------------
+Epoch 31 | Time 46.9610 sec | Valid Loss 0.6147 | Test Loss 0.6417
+--------------------------------------------------
+Saved model at /kaggle/working/out/mosei.pt
+Epoch 32 | Batch  30/254 | Time/Batch(ms) 164.62 | Train Loss 0.6361
+Epoch 32 | Batch  60/254 | Time/Batch(ms) 158.43 | Train Loss 0.6565
+Epoch 32 | Batch  90/254 | Time/Batch(ms) 158.04 | Train Loss 0.6566
+Epoch 32 | Batch 120/254 | Time/Batch(ms) 160.48 | Train Loss 0.6520
+Epoch 32 | Batch 150/254 | Time/Batch(ms) 157.59 | Train Loss 0.5354
+Epoch 32 | Batch 180/254 | Time/Batch(ms) 160.25 | Train Loss 0.5303
+Epoch 32 | Batch 210/254 | Time/Batch(ms) 160.19 | Train Loss 0.5361
+Epoch 32 | Batch 240/254 | Time/Batch(ms) 162.45 | Train Loss 0.5300
+--------------------------------------------------
+Epoch 32 | Time 46.7459 sec | Valid Loss 0.6203 | Test Loss 0.6409
+--------------------------------------------------
+Epoch 33 | Batch  30/254 | Time/Batch(ms) 164.85 | Train Loss 0.6357
+Epoch 33 | Batch  60/254 | Time/Batch(ms) 160.34 | Train Loss 0.6497
+Epoch 33 | Batch  90/254 | Time/Batch(ms) 159.96 | Train Loss 0.6429
+Epoch 33 | Batch 120/254 | Time/Batch(ms) 160.87 | Train Loss 0.6503
+Epoch 33 | Batch 150/254 | Time/Batch(ms) 159.61 | Train Loss 0.5367
+Epoch 33 | Batch 180/254 | Time/Batch(ms) 160.54 | Train Loss 0.5309
+Epoch 33 | Batch 210/254 | Time/Batch(ms) 156.31 | Train Loss 0.5323
+Epoch 33 | Batch 240/254 | Time/Batch(ms) 157.15 | Train Loss 0.5238
+--------------------------------------------------
+Epoch 33 | Time 46.4464 sec | Valid Loss 0.6243 | Test Loss 0.6556
+--------------------------------------------------
+Epoch 34 | Batch  30/254 | Time/Batch(ms) 165.86 | Train Loss 0.6392
+Epoch 34 | Batch  60/254 | Time/Batch(ms) 161.11 | Train Loss 0.6621
+Epoch 34 | Batch  90/254 | Time/Batch(ms) 161.65 | Train Loss 0.6204
+Epoch 34 | Batch 120/254 | Time/Batch(ms) 159.11 | Train Loss 0.6451
+Epoch 34 | Batch 150/254 | Time/Batch(ms) 160.20 | Train Loss 0.5302
+Epoch 34 | Batch 180/254 | Time/Batch(ms) 159.60 | Train Loss 0.5222
+Epoch 34 | Batch 210/254 | Time/Batch(ms) 159.52 | Train Loss 0.5303
+Epoch 34 | Batch 240/254 | Time/Batch(ms) 159.23 | Train Loss 0.5187
+--------------------------------------------------
+Epoch 34 | Time 46.7979 sec | Valid Loss 0.6108 | Test Loss 0.6400
+--------------------------------------------------
+Saved model at /kaggle/working/out/mosei.pt
+Epoch 35 | Batch  30/254 | Time/Batch(ms) 166.38 | Train Loss 0.6494
+Epoch 35 | Batch  60/254 | Time/Batch(ms) 158.82 | Train Loss 0.6548
+Epoch 35 | Batch  90/254 | Time/Batch(ms) 159.04 | Train Loss 0.6447
+Epoch 35 | Batch 120/254 | Time/Batch(ms) 160.78 | Train Loss 0.6419
+Epoch 35 | Batch 150/254 | Time/Batch(ms) 160.05 | Train Loss 0.5236
+Epoch 35 | Batch 180/254 | Time/Batch(ms) 161.94 | Train Loss 0.5263
+Epoch 35 | Batch 210/254 | Time/Batch(ms) 158.40 | Train Loss 0.5301
+Epoch 35 | Batch 240/254 | Time/Batch(ms) 161.41 | Train Loss 0.5201
+--------------------------------------------------
+Epoch 35 | Time 46.8455 sec | Valid Loss 0.6253 | Test Loss 0.6501
+--------------------------------------------------
+Epoch 36 | Batch  30/254 | Time/Batch(ms) 163.44 | Train Loss 0.6263
+Epoch 36 | Batch  60/254 | Time/Batch(ms) 159.58 | Train Loss 0.6739
+Epoch 36 | Batch  90/254 | Time/Batch(ms) 159.82 | Train Loss 0.6268
+Epoch 36 | Batch 120/254 | Time/Batch(ms) 159.33 | Train Loss 0.6359
+Epoch 36 | Batch 150/254 | Time/Batch(ms) 155.95 | Train Loss 0.5175
+Epoch 36 | Batch 180/254 | Time/Batch(ms) 159.24 | Train Loss 0.5197
+Epoch 36 | Batch 210/254 | Time/Batch(ms) 159.09 | Train Loss 0.5392
+Epoch 36 | Batch 240/254 | Time/Batch(ms) 159.84 | Train Loss 0.5228
+--------------------------------------------------
+Epoch 36 | Time 46.5253 sec | Valid Loss 0.6142 | Test Loss 0.6414
+--------------------------------------------------
+Epoch 37 | Batch  30/254 | Time/Batch(ms) 166.38 | Train Loss 0.6367
+Epoch 37 | Batch  60/254 | Time/Batch(ms) 158.22 | Train Loss 0.6584
+Epoch 37 | Batch  90/254 | Time/Batch(ms) 160.66 | Train Loss 0.6455
+Epoch 37 | Batch 120/254 | Time/Batch(ms) 157.73 | Train Loss 0.6433
+Epoch 37 | Batch 150/254 | Time/Batch(ms) 160.48 | Train Loss 0.5180
+Epoch 37 | Batch 180/254 | Time/Batch(ms) 156.07 | Train Loss 0.5176
+Epoch 37 | Batch 210/254 | Time/Batch(ms) 161.46 | Train Loss 0.5350
+Epoch 37 | Batch 240/254 | Time/Batch(ms) 157.04 | Train Loss 0.5152
+--------------------------------------------------
+Epoch 37 | Time 46.5670 sec | Valid Loss 0.6153 | Test Loss 0.6360
+--------------------------------------------------
+Epoch 38 | Batch  30/254 | Time/Batch(ms) 165.11 | Train Loss 0.6308
+Epoch 38 | Batch  60/254 | Time/Batch(ms) 160.65 | Train Loss 0.6617
+Epoch 38 | Batch  90/254 | Time/Batch(ms) 156.39 | Train Loss 0.6331
+Epoch 38 | Batch 120/254 | Time/Batch(ms) 159.63 | Train Loss 0.6378
+Epoch 38 | Batch 150/254 | Time/Batch(ms) 158.38 | Train Loss 0.5224
+Epoch 38 | Batch 180/254 | Time/Batch(ms) 158.44 | Train Loss 0.5178
+Epoch 38 | Batch 210/254 | Time/Batch(ms) 156.40 | Train Loss 0.5277
+Epoch 38 | Batch 240/254 | Time/Batch(ms) 160.37 | Train Loss 0.5168
+--------------------------------------------------
+Epoch 38 | Time 46.4164 sec | Valid Loss 0.6191 | Test Loss 0.6400
+--------------------------------------------------
+Epoch 39 | Batch  30/254 | Time/Batch(ms) 164.48 | Train Loss 0.6378
+Epoch 39 | Batch  60/254 | Time/Batch(ms) 160.47 | Train Loss 0.6656
+Epoch 39 | Batch  90/254 | Time/Batch(ms) 157.68 | Train Loss 0.6480
+Epoch 39 | Batch 120/254 | Time/Batch(ms) 158.73 | Train Loss 0.6321
+Epoch 39 | Batch 150/254 | Time/Batch(ms) 156.73 | Train Loss 0.5163
+Epoch 39 | Batch 180/254 | Time/Batch(ms) 159.00 | Train Loss 0.5216
+Epoch 39 | Batch 210/254 | Time/Batch(ms) 158.47 | Train Loss 0.5199
+Epoch 39 | Batch 240/254 | Time/Batch(ms) 159.41 | Train Loss 0.5177
+--------------------------------------------------
+Epoch 39 | Time 46.4565 sec | Valid Loss 0.6159 | Test Loss 0.6370
+--------------------------------------------------
+Epoch 40 | Batch  30/254 | Time/Batch(ms) 165.18 | Train Loss 0.6263
+Epoch 40 | Batch  60/254 | Time/Batch(ms) 158.42 | Train Loss 0.6599
+Epoch 40 | Batch  90/254 | Time/Batch(ms) 161.61 | Train Loss 0.6314
+Epoch 40 | Batch 120/254 | Time/Batch(ms) 160.12 | Train Loss 0.6368
+Epoch 40 | Batch 150/254 | Time/Batch(ms) 163.40 | Train Loss 0.5117
+Epoch 40 | Batch 180/254 | Time/Batch(ms) 161.07 | Train Loss 0.5124
+Epoch 40 | Batch 210/254 | Time/Batch(ms) 164.06 | Train Loss 0.5273
+Epoch 40 | Batch 240/254 | Time/Batch(ms) 162.05 | Train Loss 0.5104
+--------------------------------------------------
+Epoch 40 | Time 47.0610 sec | Valid Loss 0.6171 | Test Loss 0.6397
+--------------------------------------------------
+MAE:  0.61081845
+Correlation Coefficient:  0.6115657392151751
+mult_acc_7:  0.50187265917603
+mult_acc_5:  0.5115034777956127
+F1 score:  0.7933143739090516
+Accuracy:  0.7910863509749304

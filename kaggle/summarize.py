@@ -1,9 +1,18 @@
-"""Print mean +- SD (n) per arm/config from the grid's json/ folder.  python kaggle/summarize.py OUT"""
+"""Print mean +- SD (n) per arm/config from the grid's json/ folder.  python kaggle/summarize.py OUT [--csv]
+--csv prints one row per run instead, in the results/kaggle_t4/runs.csv format."""
 import json, sys, statistics as st
 from collections import defaultdict
 from pathlib import Path
+files = sorted(Path(sys.argv[1], "json").glob("*.json"))
+if "--csv" in sys.argv:
+    print("arm,cfg,seed,six,c0,c1,c2,c3,c4,c5,c6,test_random,shipped_valid")
+    for f in files:
+        arm, cfg, s = f.stem.rsplit("_", 2); d = json.load(open(f)); pc = d["test_forced"]["per_case"]
+        print(",".join([arm, cfg, s[1:], f'{d["test_forced"]["mean"]:.4f}', *(f'{pc[str(k)]:.4f}' for k in range(7)),
+                        f'{d["test_random"]:.4f}', f'{d["shipped_valid_random"]:.4f}']))
+    sys.exit()
 g = defaultdict(list)
-for f in sorted(Path(sys.argv[1], "json").glob("*.json")):
+for f in files:
     arm, cfg, _ = f.stem.rsplit("_", 2); d = json.load(open(f)); g[(cfg, arm)].append(d)
 def ms(x): return f"{100*st.mean(x):6.2f} +- {100*(st.stdev(x) if len(x) > 1 else 0):4.2f}"
 print(f"{'cfg arm':<22}{'n':>2} {'six-case forced':>16} {'test random':>14} {'shipped valid':>14} {'text-absent':>12} {'text-present':>13}")

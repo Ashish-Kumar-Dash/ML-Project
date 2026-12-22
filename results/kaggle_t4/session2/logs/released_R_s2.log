@@ -1,0 +1,149 @@
+CMD: /usr/bin/python3 /kaggle/working/repo/kaggle/run_upstream.py --arm released -- --pretrained_model /kaggle/working/out/mosei.pt --dataset mosi --data_path /kaggle/working/data/mosi_data.pkl --drop_rate 0.7 --num_epochs 40 --when 10 --batch_size 64 --seed 2 --name /kaggle/working/out/ckpt/released_R_s2.pt
+/usr/local/lib/python3.13/dist-packages/torch/__init__.py:1324: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at /pytorch/torch/csrc/tensor/python_tensor.cpp:434.)
+  _C._set_default_tensor_type(t)
+/kaggle/working/repo/third_party/MPLMM/modules/position_embedding.py:20: UserWarning: The number of elements in the out tensor of shape [50] is 50 which does not match the computed number of elements 66. Note that this may occur as a result of rounding error. The out tensor will be resized to a tensor of shape (66,). (Triggered internally at /pytorch/aten/src/ATen/native/cuda/RangeFactories.cu:242.)
+  torch.arange(padding_idx + 1, max_pos, out=getattr(make_positions, buf_name))
+Missing key(s) in state_dict :proj_l.weight
+Missing key(s) in state_dict :proj_a.weight
+Missing key(s) in state_dict :proj_v.weight
+Missing key(s) in state_dict :out_layer.weight
+Missing key(s) in state_dict :out_layer.bias
+--------------------------------------------------
+Epoch  1 | Time 6.7921 sec | Valid Loss 1.4172 | Test Loss 1.4677
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s2.pt
+--------------------------------------------------
+Epoch  2 | Time 5.9528 sec | Valid Loss 1.4128 | Test Loss 1.4838
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s2.pt
+--------------------------------------------------
+Epoch  3 | Time 6.0712 sec | Valid Loss 1.4149 | Test Loss 1.4902
+--------------------------------------------------
+--------------------------------------------------
+Epoch  4 | Time 6.0034 sec | Valid Loss 1.4188 | Test Loss 1.4882
+--------------------------------------------------
+--------------------------------------------------
+Epoch  5 | Time 5.9755 sec | Valid Loss 1.4136 | Test Loss 1.4894
+--------------------------------------------------
+--------------------------------------------------
+Epoch  6 | Time 5.9729 sec | Valid Loss 1.4124 | Test Loss 1.4892
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s2.pt
+--------------------------------------------------
+Epoch  7 | Time 5.9415 sec | Valid Loss 1.4075 | Test Loss 1.4876
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s2.pt
+--------------------------------------------------
+Epoch  8 | Time 6.0063 sec | Valid Loss 1.4030 | Test Loss 1.4861
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s2.pt
+--------------------------------------------------
+Epoch  9 | Time 5.9774 sec | Valid Loss 1.3954 | Test Loss 1.4784
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s2.pt
+--------------------------------------------------
+Epoch 10 | Time 5.9201 sec | Valid Loss 1.3534 | Test Loss 1.4202
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s2.pt
+--------------------------------------------------
+Epoch 11 | Time 5.9935 sec | Valid Loss 1.2978 | Test Loss 1.3708
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s2.pt
+--------------------------------------------------
+Epoch 12 | Time 5.9284 sec | Valid Loss 1.3044 | Test Loss 1.3378
+--------------------------------------------------
+--------------------------------------------------
+Epoch 13 | Time 5.9430 sec | Valid Loss 1.3060 | Test Loss 1.2715
+--------------------------------------------------
+--------------------------------------------------
+Epoch 14 | Time 6.0258 sec | Valid Loss 1.2760 | Test Loss 1.2646
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s2.pt
+--------------------------------------------------
+Epoch 15 | Time 6.1105 sec | Valid Loss 1.2821 | Test Loss 1.3229
+--------------------------------------------------
+--------------------------------------------------
+Epoch 16 | Time 6.1585 sec | Valid Loss 1.2880 | Test Loss 1.3183
+--------------------------------------------------
+--------------------------------------------------
+Epoch 17 | Time 6.0883 sec | Valid Loss 1.2823 | Test Loss 1.2913
+--------------------------------------------------
+--------------------------------------------------
+Epoch 18 | Time 5.9464 sec | Valid Loss 1.2636 | Test Loss 1.2759
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s2.pt
+--------------------------------------------------
+Epoch 19 | Time 6.0389 sec | Valid Loss 1.2557 | Test Loss 1.3318
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s2.pt
+--------------------------------------------------
+Epoch 20 | Time 5.9755 sec | Valid Loss 1.2097 | Test Loss 1.3463
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s2.pt
+--------------------------------------------------
+Epoch 21 | Time 6.0167 sec | Valid Loss 1.1347 | Test Loss 1.2336
+--------------------------------------------------
+Saved model at /kaggle/working/out/ckpt/released_R_s2.pt
+--------------------------------------------------
+Epoch 22 | Time 6.0006 sec | Valid Loss 1.2530 | Test Loss 1.2427
+--------------------------------------------------
+--------------------------------------------------
+Epoch 23 | Time 5.9896 sec | Valid Loss 1.1906 | Test Loss 1.2674
+--------------------------------------------------
+--------------------------------------------------
+Epoch 24 | Time 6.0370 sec | Valid Loss 1.1824 | Test Loss 1.2188
+--------------------------------------------------
+--------------------------------------------------
+Epoch 25 | Time 5.9928 sec | Valid Loss 1.1888 | Test Loss 1.1821
+--------------------------------------------------
+--------------------------------------------------
+Epoch 26 | Time 5.9541 sec | Valid Loss 1.2274 | Test Loss 1.1855
+--------------------------------------------------
+--------------------------------------------------
+Epoch 27 | Time 5.8807 sec | Valid Loss 1.2391 | Test Loss 1.1953
+--------------------------------------------------
+--------------------------------------------------
+Epoch 28 | Time 5.9412 sec | Valid Loss 1.1903 | Test Loss 1.2189
+--------------------------------------------------
+--------------------------------------------------
+Epoch 29 | Time 5.9612 sec | Valid Loss 1.1545 | Test Loss 1.2320
+--------------------------------------------------
+--------------------------------------------------
+Epoch 30 | Time 6.0173 sec | Valid Loss 1.2286 | Test Loss 1.1844
+--------------------------------------------------
+--------------------------------------------------
+Epoch 31 | Time 6.0032 sec | Valid Loss 1.1618 | Test Loss 1.1721
+--------------------------------------------------
+--------------------------------------------------
+Epoch 32 | Time 5.9769 sec | Valid Loss 1.1891 | Test Loss 1.2249
+--------------------------------------------------
+--------------------------------------------------
+Epoch 33 | Time 6.0448 sec | Valid Loss 1.2458 | Test Loss 1.1996
+--------------------------------------------------
+--------------------------------------------------
+Epoch 34 | Time 6.0978 sec | Valid Loss 1.2517 | Test Loss 1.2356
+--------------------------------------------------
+--------------------------------------------------
+Epoch 35 | Time 6.0288 sec | Valid Loss 1.2689 | Test Loss 1.2088
+--------------------------------------------------
+--------------------------------------------------
+Epoch 36 | Time 6.0728 sec | Valid Loss 1.1701 | Test Loss 1.1955
+--------------------------------------------------
+--------------------------------------------------
+Epoch 37 | Time 5.9506 sec | Valid Loss 1.1704 | Test Loss 1.1796
+--------------------------------------------------
+--------------------------------------------------
+Epoch 38 | Time 5.9583 sec | Valid Loss 1.2116 | Test Loss 1.2008
+--------------------------------------------------
+--------------------------------------------------
+Epoch 39 | Time 5.9255 sec | Valid Loss 1.2101 | Test Loss 1.1713
+--------------------------------------------------
+--------------------------------------------------
+Epoch 40 | Time 5.8949 sec | Valid Loss 1.1422 | Test Loss 1.1775
+--------------------------------------------------
+MAE:  1.2371306
+Correlation Coefficient:  0.4431087123396101
+mult_acc_7:  0.23580786026200873
+mult_acc_5:  0.24890829694323144
+F1 score:  0.687421085858586
+Accuracy:  0.6851851851851852
