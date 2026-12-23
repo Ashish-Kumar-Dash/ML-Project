@@ -51,3 +51,41 @@ Progress: `!grep -E "^(train|skip)|six-case" /kaggle/working/out/grid.log | tail
 !cd /kaggle/working/out && tar czf grid_all.tgz json logs env.txt *.log && ls -l grid_all.tgz
 ```
 Locally: unpack into `results/kaggle_t4/sessionN/`, regenerate its `runs.csv` with `summarize.py --csv`, add the new rows to `results/kaggle_t4/runs.csv`, run `python kaggle/analyze.py`.
+
+## Round 3 (January 2027): the follow-up runs
+
+Steps 1 and 2 as above. Then skip step 3: reuse the session-2 backbone, so every run shares one backbone file. Upload `pretrained/mosei_kaggle_t4.pt` as a private Kaggle dataset, attach it to the notebook, and check its hash. Adjust the path below if the dataset name differs.
+```
+BB = "/kaggle/input/mplmm-backbone/mosei_kaggle_t4.pt"
+!sha256sum {BB}   # must print c6533624bc2d76f252c21ceb4da63746bf26a630d9f4bdb3472ca28e92b5baa0
+```
+Give each block its own `--out`, because run tags don't encode the dataset or the backbone. Launch the blocks with the Popen cell from step 4, and chain several with `&&`. Times are T4 estimates.
+
+| block | command (after `python kaggle/run_grid.py --backbone {BB}`) | runs | time |
+|---|---|---|---|
+| A. backbone on MOSEI test, all modalities | not a grid run: `python tools/eval_upstream_ckpt.py --ckpt {BB} --data_path D/mosei_senti_data.pkl --drop_rate 0 --out /kaggle/working/r3/backbone_mosei.json` | 1 | minutes |
+| B. P, all four arms, rescored with prediction fractions | `--data D/mosi_data.pkl --out /kaggle/working/r3/mosi --exp main --cfg P` | 20 | ~70 min |
+| C. 200 epochs, seeds 6 to 10 | `--data D/mosi_data.pkl --out /kaggle/working/r3/mosi --exp main --cfg E --arms released bypass --seeds 6 7 8 9 10` | 10 | ~3.5 h |
+| D. main.py defaults (missing rate 0.6) | `--data D/mosi_data.pkl --out /kaggle/working/r3/mosi --exp main --cfg D --arms released` | 5 | ~20 min |
+| E. two more backbones | pretrain as in step 3 with `--seed 2` and `--seed 3` (names `mosei_bb2.pt`, `mosei_bb3.pt`), then for each `--backbone .../mosei_bbN.pt --data D/mosi_data.pkl --out /kaggle/working/r3/bbN --exp main --cfg P --arms released`, and the same with `--cfg E` | 2 x 10 | ~4.5 h |
+| F. MOSEI as the target | `--data D/mosei_senti_data.pkl --dataset mosei --out /kaggle/working/r3/mosei --exp main --cfg P --arms released bypass`; time `--seeds 1` first | 10 | unknown |
+| G. repair and pool at 200 epochs | `--data D/mosi_data.pkl --out /kaggle/working/r3/mosi --exp main --cfg E --arms repair_mtp pool` | 10 | ~3.5 h |
+
+D = `/kaggle/working/data`. As an example, here are blocks A, B, D and C in a single launch (about 5 h):
+```python
+import os, subprocess; os.makedirs("/kaggle/working/r3", exist_ok=True)
+D = "/kaggle/working/data"
+g = f"python kaggle/run_grid.py --backbone {BB} --data {D}/mosi_data.pkl --out /kaggle/working/r3/mosi --exp main"
+cmd = (f"python tools/eval_upstream_ckpt.py --ckpt {BB} --data_path {D}/mosei_senti_data.pkl --drop_rate 0 --out /kaggle/working/r3/backbone_mosei.json"
+       f" && {g} --cfg P && {g} --cfg D --arms released && {g} --cfg E --arms released bypass --seeds 6 7 8 9 10")
+p = subprocess.Popen(f"cd /kaggle/working/repo && export CUDA_VISIBLE_DEVICES=0 && {cmd}", shell=True, start_new_session=True,
+                     stdout=open("/kaggle/working/r3/grid.log", "w"), stderr=subprocess.STDOUT)
+```
+
+Checks:
+- **A.** `shipped_valid_random` must equal the final `Accuracy` of the backbone's pretrain log, 0.7910863509749304 (both are the MOSEI validation split with all modalities present). `test_random` is the number to compare with published MulT results.
+- **B.** The released P values must equal `results/kaggle_t4/session2/runs.csv` digit for digit, and the other three arms should equal `session1/runs.csv` (that session's backbone file differs but gave identical released results). This also restores raw JSON for those 15 runs. If they don't, the Kaggle environment has changed: record `env.txt` and report it. Don't mix the two sets of results.
+- **Block E** uses its own backbones, so compare it with the main tables only as "backbone variance". Never pool it into them.
+- `analyze.py`'s collapse level (`MIN = 0.4223`) and `summarize.py`'s "paper: 72.14" line apply to MOSI only.
+
+Back up each `--out` folder as in step 6, with `json logs` plus `/kaggle/working/r3/backbone_mosei.json`. Unpack it locally into `results/kaggle_t4/session3/`.

@@ -20,5 +20,10 @@ for (cfg, arm), r in sorted(g.items()):
     pc = lambda d, ks: st.mean(d["test_forced"]["per_case"][k] for k in ks)
     print(f"{cfg+' '+arm:<22}{len(r):>2} {ms([d['test_forced']['mean'] for d in r]):>16} {ms([d['test_random'] for d in r]):>14} "
           f"{ms([d['shipped_valid_random'] for d in r]):>14} {100*st.mean(pc(d,'034') for d in r):>11.2f}% {100*st.mean(pc(d,'125') for d in r):>12.2f}%")
+for (cfg, arm), r in sorted(g.items()):  # runs scored after Dec 2026 also record the fraction predicted positive per case
+    pp = [d["test_forced"]["pred_pos_frac"] for d in r if "pred_pos_frac" in d["test_forced"]]
+    if pp: print(f"{cfg} {arm}: constant-prediction cells (all clips one class), text-absent "
+                 f"{sum(p[k] in (0.0, 1.0) for p in pp for k in '034')}/{3 * len(pp)}, text-present "
+                 f"{sum(p[k] in (0.0, 1.0) for p in pp for k in '125')}/{3 * len(pp)}")
 m = next(iter(g.values()))[0]["majority_class_acc"]["test"]
 print(f"\nalways-larger-class accuracy on test: {100*m:.2f}%   (paper: 72.14 six-case mean)")

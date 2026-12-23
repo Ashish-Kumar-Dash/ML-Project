@@ -4,7 +4,8 @@
   test_random           test split, random missing case per sample (what the split fix alone gives)
   test_forced           test split, each of the 6 missing cases forced on every sample (paper's table);
                         'mean' is the six-case mean Acc-2 (paper-comparable)
-Also reports the accuracy of always predicting the larger class, per split (binary, zero labels excluded).
+Also reports the accuracy of always predicting the larger class, per split (binary, zero labels excluded), and per
+forced test case the fraction of clips predicted positive ('pred_pos_frac'; 0 or 1 = a constant prediction).
 Usage: python tools/eval_upstream_ckpt.py --ckpt C --data_path D --out J [--drop_rate 0.7] [--seed 0]
 """
 import argparse, json, random, sys
@@ -37,12 +38,19 @@ def majority(split):
     return float(max((y > 0).mean(), (y < 0).mean()))
 
 cases = eval_cases(model, a.data_path, split="test", quiet=True)
+test_loader = DataLoader(MOSIData(a.data_path, split_type="test"), batch_size=128, shuffle=False)
+pred_pos = {}
+for code in range(7):  # same clips and threshold as acc2: zero labels excluded, positive = pred > 0
+    _, _, p, t = evaluate(model, test_loader, forced_missing_code=code)
+    p, t = p.reshape(-1), t.reshape(-1)
+    pred_pos[str(code)] = float((p[t != 0] > 0).float().mean())
 res = {
     "ckpt": a.ckpt, "drop_rate": a.drop_rate, "mask_seed": a.seed,
     "shipped_valid_random": random_mask("valid"),
     "test_random": random_mask("test"),
     "test_forced": {"per_case": {str(k): v["acc2"] for k, v in cases["cases"].items()},
-                    "mean": cases["mean_0_to_5"]["acc2"], "complete": cases["complete_data"]["acc2"]},
+                    "mean": cases["mean_0_to_5"]["acc2"], "complete": cases["complete_data"]["acc2"],
+                    "pred_pos_frac": pred_pos},
     "majority_class_acc": {"valid": majority("valid"), "test": majority("test")},
 }
 Path(a.out).parent.mkdir(parents=True, exist_ok=True)
