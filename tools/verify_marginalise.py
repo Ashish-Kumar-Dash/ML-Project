@@ -17,7 +17,8 @@ Resumable: checkpoints already in OUT are skipped.
 import argparse, json, sys, time
 from pathlib import Path
 import numpy as np, torch
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "third_party/MPLMM"))  # as lenmod.compat
+REPO = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(REPO), str(REPO / "third_party/MPLMM")]  # repo root: pool/bypass checkpoints pickle lenmod.ablate classes
 from src.mosidata import MOSIData
 
 ap = argparse.ArgumentParser()
