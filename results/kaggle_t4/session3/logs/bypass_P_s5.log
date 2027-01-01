@@ -1,0 +1,115 @@
+CMD: /usr/bin/python3 /kaggle/working/repo/kaggle/run_upstream.py --arm bypass -- --pretrained_model /kaggle/input/datasets/ashishkumardash/mplmm-backbone/mosei_kaggle_t4.pt --dataset mosi --data_path /kaggle/working/data/mosi_data.pkl --drop_rate 0.7 --num_epochs 30 --when 10 --batch_size 64 --seed 5 --name /kaggle/working/r3/mosi/ckpt/bypass_P_s5.pt
+/usr/local/lib/python3.13/dist-packages/torch/__init__.py:1324: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at /pytorch/torch/csrc/tensor/python_tensor.cpp:434.)
+  _C._set_default_tensor_type(t)
+[run_upstream] arm=bypass applied
+/kaggle/working/repo/third_party/MPLMM/modules/position_embedding.py:20: UserWarning: The number of elements in the out tensor of shape [50] is 50 which does not match the computed number of elements 66. Note that this may occur as a result of rounding error. The out tensor will be resized to a tensor of shape (66,). (Triggered internally at /pytorch/aten/src/ATen/native/cuda/RangeFactories.cu:242.)
+  torch.arange(padding_idx + 1, max_pos, out=getattr(make_positions, buf_name))
+Missing key(s) in state_dict :proj_l.weight
+Missing key(s) in state_dict :proj_a.weight
+Missing key(s) in state_dict :proj_v.weight
+Missing key(s) in state_dict :out_layer.weight
+Missing key(s) in state_dict :out_layer.bias
+--------------------------------------------------
+Epoch  1 | Time 6.7839 sec | Valid Loss 1.4133 | Test Loss 1.4936
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s5.pt
+--------------------------------------------------
+Epoch  2 | Time 6.0633 sec | Valid Loss 1.4185 | Test Loss 1.4827
+--------------------------------------------------
+--------------------------------------------------
+Epoch  3 | Time 6.0869 sec | Valid Loss 1.4145 | Test Loss 1.4790
+--------------------------------------------------
+--------------------------------------------------
+Epoch  4 | Time 6.0519 sec | Valid Loss 1.4156 | Test Loss 1.4694
+--------------------------------------------------
+--------------------------------------------------
+Epoch  5 | Time 6.0374 sec | Valid Loss 1.4142 | Test Loss 1.4706
+--------------------------------------------------
+--------------------------------------------------
+Epoch  6 | Time 5.9933 sec | Valid Loss 1.4112 | Test Loss 1.4682
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s5.pt
+--------------------------------------------------
+Epoch  7 | Time 5.9616 sec | Valid Loss 1.3978 | Test Loss 1.4560
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s5.pt
+--------------------------------------------------
+Epoch  8 | Time 5.9551 sec | Valid Loss 1.3170 | Test Loss 1.3666
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s5.pt
+--------------------------------------------------
+Epoch  9 | Time 5.9376 sec | Valid Loss 1.1941 | Test Loss 1.2860
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s5.pt
+--------------------------------------------------
+Epoch 10 | Time 5.9771 sec | Valid Loss 1.1614 | Test Loss 1.2695
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s5.pt
+--------------------------------------------------
+Epoch 11 | Time 6.0317 sec | Valid Loss 1.1875 | Test Loss 1.2296
+--------------------------------------------------
+--------------------------------------------------
+Epoch 12 | Time 6.0797 sec | Valid Loss 1.1687 | Test Loss 1.2224
+--------------------------------------------------
+--------------------------------------------------
+Epoch 13 | Time 6.0752 sec | Valid Loss 1.1770 | Test Loss 1.1521
+--------------------------------------------------
+--------------------------------------------------
+Epoch 14 | Time 6.0084 sec | Valid Loss 1.2027 | Test Loss 1.1570
+--------------------------------------------------
+--------------------------------------------------
+Epoch 15 | Time 5.9940 sec | Valid Loss 1.0966 | Test Loss 1.1865
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s5.pt
+--------------------------------------------------
+Epoch 16 | Time 5.9690 sec | Valid Loss 1.1301 | Test Loss 1.1819
+--------------------------------------------------
+--------------------------------------------------
+Epoch 17 | Time 5.9556 sec | Valid Loss 1.1606 | Test Loss 1.2065
+--------------------------------------------------
+--------------------------------------------------
+Epoch 18 | Time 6.1059 sec | Valid Loss 1.1236 | Test Loss 1.2250
+--------------------------------------------------
+--------------------------------------------------
+Epoch 19 | Time 5.9935 sec | Valid Loss 1.1691 | Test Loss 1.2207
+--------------------------------------------------
+--------------------------------------------------
+Epoch 20 | Time 6.0059 sec | Valid Loss 1.2848 | Test Loss 1.1548
+--------------------------------------------------
+--------------------------------------------------
+Epoch 21 | Time 6.0100 sec | Valid Loss 1.1684 | Test Loss 1.2156
+--------------------------------------------------
+--------------------------------------------------
+Epoch 22 | Time 5.9726 sec | Valid Loss 1.2162 | Test Loss 1.2082
+--------------------------------------------------
+--------------------------------------------------
+Epoch 23 | Time 6.0453 sec | Valid Loss 1.0919 | Test Loss 1.1945
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s5.pt
+--------------------------------------------------
+Epoch 24 | Time 6.0886 sec | Valid Loss 1.1445 | Test Loss 1.1884
+--------------------------------------------------
+--------------------------------------------------
+Epoch 25 | Time 5.9028 sec | Valid Loss 1.1647 | Test Loss 1.1892
+--------------------------------------------------
+--------------------------------------------------
+Epoch 26 | Time 6.0146 sec | Valid Loss 1.1304 | Test Loss 1.2198
+--------------------------------------------------
+--------------------------------------------------
+Epoch 27 | Time 5.9857 sec | Valid Loss 1.1644 | Test Loss 1.2046
+--------------------------------------------------
+--------------------------------------------------
+Epoch 28 | Time 6.0430 sec | Valid Loss 1.1658 | Test Loss 1.1609
+--------------------------------------------------
+--------------------------------------------------
+Epoch 29 | Time 6.0490 sec | Valid Loss 1.1600 | Test Loss 1.1330
+--------------------------------------------------
+--------------------------------------------------
+Epoch 30 | Time 5.9954 sec | Valid Loss 1.1553 | Test Loss 1.1831
+--------------------------------------------------
+MAE:  1.1866571
+Correlation Coefficient:  0.5014593551531468
+mult_acc_7:  0.2445414847161572
+mult_acc_5:  0.28820960698689957
+F1 score:  0.6872144712392333
+Accuracy:  0.6759259259259259

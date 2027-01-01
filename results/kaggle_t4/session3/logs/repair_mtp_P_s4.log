@@ -1,0 +1,119 @@
+CMD: /usr/bin/python3 /kaggle/working/repo/kaggle/run_upstream.py --arm repair_mtp -- --pretrained_model /kaggle/input/datasets/ashishkumardash/mplmm-backbone/mosei_kaggle_t4.pt --dataset mosi --data_path /kaggle/working/data/mosi_data.pkl --drop_rate 0.7 --num_epochs 30 --when 10 --batch_size 64 --seed 4 --name /kaggle/working/r3/mosi/ckpt/repair_mtp_P_s4.pt
+/usr/local/lib/python3.13/dist-packages/torch/__init__.py:1324: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at /pytorch/torch/csrc/tensor/python_tensor.cpp:434.)
+  _C._set_default_tensor_type(t)
+[run_upstream] arm=repair_mtp applied
+/kaggle/working/repo/third_party/MPLMM/modules/position_embedding.py:20: UserWarning: The number of elements in the out tensor of shape [50] is 50 which does not match the computed number of elements 66. Note that this may occur as a result of rounding error. The out tensor will be resized to a tensor of shape (66,). (Triggered internally at /pytorch/aten/src/ATen/native/cuda/RangeFactories.cu:242.)
+  torch.arange(padding_idx + 1, max_pos, out=getattr(make_positions, buf_name))
+Missing key(s) in state_dict :proj_l.weight
+Missing key(s) in state_dict :proj_a.weight
+Missing key(s) in state_dict :proj_v.weight
+Missing key(s) in state_dict :out_layer.weight
+Missing key(s) in state_dict :out_layer.bias
+--------------------------------------------------
+Epoch  1 | Time 6.6677 sec | Valid Loss 1.4137 | Test Loss 1.5006
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/repair_mtp_P_s4.pt
+--------------------------------------------------
+Epoch  2 | Time 5.9746 sec | Valid Loss 1.4148 | Test Loss 1.4912
+--------------------------------------------------
+--------------------------------------------------
+Epoch  3 | Time 5.8905 sec | Valid Loss 1.4125 | Test Loss 1.4884
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/repair_mtp_P_s4.pt
+--------------------------------------------------
+Epoch  4 | Time 5.9660 sec | Valid Loss 1.4128 | Test Loss 1.4834
+--------------------------------------------------
+--------------------------------------------------
+Epoch  5 | Time 6.1539 sec | Valid Loss 1.4173 | Test Loss 1.4814
+--------------------------------------------------
+--------------------------------------------------
+Epoch  6 | Time 6.2735 sec | Valid Loss 1.4132 | Test Loss 1.4750
+--------------------------------------------------
+--------------------------------------------------
+Epoch  7 | Time 6.3788 sec | Valid Loss 1.4161 | Test Loss 1.4869
+--------------------------------------------------
+--------------------------------------------------
+Epoch  8 | Time 6.2641 sec | Valid Loss 1.4228 | Test Loss 1.4781
+--------------------------------------------------
+--------------------------------------------------
+Epoch  9 | Time 5.9642 sec | Valid Loss 1.4199 | Test Loss 1.4850
+--------------------------------------------------
+--------------------------------------------------
+Epoch 10 | Time 5.9908 sec | Valid Loss 1.4085 | Test Loss 1.4822
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/repair_mtp_P_s4.pt
+--------------------------------------------------
+Epoch 11 | Time 5.9555 sec | Valid Loss 1.3937 | Test Loss 1.4507
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/repair_mtp_P_s4.pt
+--------------------------------------------------
+Epoch 12 | Time 6.0033 sec | Valid Loss 1.3834 | Test Loss 1.4546
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/repair_mtp_P_s4.pt
+--------------------------------------------------
+Epoch 13 | Time 6.0371 sec | Valid Loss 1.3625 | Test Loss 1.4176
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/repair_mtp_P_s4.pt
+--------------------------------------------------
+Epoch 14 | Time 6.1580 sec | Valid Loss 1.3882 | Test Loss 1.4088
+--------------------------------------------------
+--------------------------------------------------
+Epoch 15 | Time 6.0463 sec | Valid Loss 1.2833 | Test Loss 1.2803
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/repair_mtp_P_s4.pt
+--------------------------------------------------
+Epoch 16 | Time 5.9694 sec | Valid Loss 1.2294 | Test Loss 1.3339
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/repair_mtp_P_s4.pt
+--------------------------------------------------
+Epoch 17 | Time 5.9933 sec | Valid Loss 1.3142 | Test Loss 1.2773
+--------------------------------------------------
+--------------------------------------------------
+Epoch 18 | Time 5.9275 sec | Valid Loss 1.2270 | Test Loss 1.2537
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/repair_mtp_P_s4.pt
+--------------------------------------------------
+Epoch 19 | Time 6.1154 sec | Valid Loss 1.2277 | Test Loss 1.2241
+--------------------------------------------------
+--------------------------------------------------
+Epoch 20 | Time 5.9856 sec | Valid Loss 1.1318 | Test Loss 1.2126
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/repair_mtp_P_s4.pt
+--------------------------------------------------
+Epoch 21 | Time 6.0066 sec | Valid Loss 1.2309 | Test Loss 1.2229
+--------------------------------------------------
+--------------------------------------------------
+Epoch 22 | Time 5.9661 sec | Valid Loss 1.1495 | Test Loss 1.2370
+--------------------------------------------------
+--------------------------------------------------
+Epoch 23 | Time 5.9031 sec | Valid Loss 1.1306 | Test Loss 1.2015
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/repair_mtp_P_s4.pt
+--------------------------------------------------
+Epoch 24 | Time 6.1840 sec | Valid Loss 1.1104 | Test Loss 1.1524
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/repair_mtp_P_s4.pt
+--------------------------------------------------
+Epoch 25 | Time 6.0314 sec | Valid Loss 1.1736 | Test Loss 1.2128
+--------------------------------------------------
+--------------------------------------------------
+Epoch 26 | Time 5.9527 sec | Valid Loss 1.1700 | Test Loss 1.1934
+--------------------------------------------------
+--------------------------------------------------
+Epoch 27 | Time 5.9381 sec | Valid Loss 1.1518 | Test Loss 1.1922
+--------------------------------------------------
+--------------------------------------------------
+Epoch 28 | Time 5.9349 sec | Valid Loss 1.1418 | Test Loss 1.1804
+--------------------------------------------------
+--------------------------------------------------
+Epoch 29 | Time 5.9876 sec | Valid Loss 1.1490 | Test Loss 1.2739
+--------------------------------------------------
+--------------------------------------------------
+Epoch 30 | Time 6.1350 sec | Valid Loss 1.1800 | Test Loss 1.1689
+--------------------------------------------------
+MAE:  1.1589023
+Correlation Coefficient:  0.5169952687741004
+mult_acc_7:  0.26200873362445415
+mult_acc_5:  0.314410480349345
+F1 score:  0.7319932462119786
+Accuracy:  0.7268518518518519

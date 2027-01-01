@@ -1,0 +1,117 @@
+CMD: /usr/bin/python3 /kaggle/working/repo/kaggle/run_upstream.py --arm pool -- --pretrained_model /kaggle/input/datasets/ashishkumardash/mplmm-backbone/mosei_kaggle_t4.pt --dataset mosi --data_path /kaggle/working/data/mosi_data.pkl --drop_rate 0.7 --num_epochs 30 --when 10 --batch_size 64 --seed 5 --name /kaggle/working/r3/mosi/ckpt/pool_P_s5.pt
+/usr/local/lib/python3.13/dist-packages/torch/__init__.py:1324: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at /pytorch/torch/csrc/tensor/python_tensor.cpp:434.)
+  _C._set_default_tensor_type(t)
+[run_upstream] arm=pool applied
+/kaggle/working/repo/third_party/MPLMM/modules/position_embedding.py:20: UserWarning: The number of elements in the out tensor of shape [50] is 50 which does not match the computed number of elements 66. Note that this may occur as a result of rounding error. The out tensor will be resized to a tensor of shape (66,). (Triggered internally at /pytorch/aten/src/ATen/native/cuda/RangeFactories.cu:242.)
+  torch.arange(padding_idx + 1, max_pos, out=getattr(make_positions, buf_name))
+Missing key(s) in state_dict :proj_l.weight
+Missing key(s) in state_dict :proj_a.weight
+Missing key(s) in state_dict :proj_v.weight
+Missing key(s) in state_dict :out_layer.weight
+Missing key(s) in state_dict :out_layer.bias
+--------------------------------------------------
+Epoch  1 | Time 6.6184 sec | Valid Loss 1.4158 | Test Loss 1.5219
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/pool_P_s5.pt
+--------------------------------------------------
+Epoch  2 | Time 5.8084 sec | Valid Loss 1.4181 | Test Loss 1.5170
+--------------------------------------------------
+--------------------------------------------------
+Epoch  3 | Time 5.8987 sec | Valid Loss 1.4099 | Test Loss 1.5035
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/pool_P_s5.pt
+--------------------------------------------------
+Epoch  4 | Time 5.8475 sec | Valid Loss 1.4144 | Test Loss 1.4836
+--------------------------------------------------
+--------------------------------------------------
+Epoch  5 | Time 6.0018 sec | Valid Loss 1.4200 | Test Loss 1.4756
+--------------------------------------------------
+--------------------------------------------------
+Epoch  6 | Time 6.0171 sec | Valid Loss 1.4157 | Test Loss 1.4690
+--------------------------------------------------
+--------------------------------------------------
+Epoch  7 | Time 5.8282 sec | Valid Loss 1.4031 | Test Loss 1.4861
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/pool_P_s5.pt
+--------------------------------------------------
+Epoch  8 | Time 5.8584 sec | Valid Loss 1.4033 | Test Loss 1.5024
+--------------------------------------------------
+--------------------------------------------------
+Epoch  9 | Time 5.8062 sec | Valid Loss 1.3835 | Test Loss 1.4594
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/pool_P_s5.pt
+--------------------------------------------------
+Epoch 10 | Time 5.8542 sec | Valid Loss 1.2862 | Test Loss 1.3969
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/pool_P_s5.pt
+--------------------------------------------------
+Epoch 11 | Time 5.8458 sec | Valid Loss 1.2348 | Test Loss 1.3295
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/pool_P_s5.pt
+--------------------------------------------------
+Epoch 12 | Time 5.9567 sec | Valid Loss 1.1610 | Test Loss 1.2429
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/pool_P_s5.pt
+--------------------------------------------------
+Epoch 13 | Time 5.9091 sec | Valid Loss 1.1441 | Test Loss 1.2125
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/pool_P_s5.pt
+--------------------------------------------------
+Epoch 14 | Time 5.8830 sec | Valid Loss 1.2149 | Test Loss 1.2013
+--------------------------------------------------
+--------------------------------------------------
+Epoch 15 | Time 5.9564 sec | Valid Loss 1.1167 | Test Loss 1.2181
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/pool_P_s5.pt
+--------------------------------------------------
+Epoch 16 | Time 6.0166 sec | Valid Loss 1.0915 | Test Loss 1.1725
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/pool_P_s5.pt
+--------------------------------------------------
+Epoch 17 | Time 5.8723 sec | Valid Loss 1.1316 | Test Loss 1.1981
+--------------------------------------------------
+--------------------------------------------------
+Epoch 18 | Time 5.8936 sec | Valid Loss 1.1331 | Test Loss 1.1905
+--------------------------------------------------
+--------------------------------------------------
+Epoch 19 | Time 5.7985 sec | Valid Loss 1.1599 | Test Loss 1.2260
+--------------------------------------------------
+--------------------------------------------------
+Epoch 20 | Time 5.9586 sec | Valid Loss 1.2706 | Test Loss 1.1761
+--------------------------------------------------
+--------------------------------------------------
+Epoch 21 | Time 5.9738 sec | Valid Loss 1.1106 | Test Loss 1.1702
+--------------------------------------------------
+--------------------------------------------------
+Epoch 22 | Time 5.9569 sec | Valid Loss 1.1885 | Test Loss 1.2025
+--------------------------------------------------
+--------------------------------------------------
+Epoch 23 | Time 5.8917 sec | Valid Loss 1.1043 | Test Loss 1.1691
+--------------------------------------------------
+--------------------------------------------------
+Epoch 24 | Time 5.8506 sec | Valid Loss 1.1126 | Test Loss 1.1753
+--------------------------------------------------
+--------------------------------------------------
+Epoch 25 | Time 5.8702 sec | Valid Loss 1.1240 | Test Loss 1.1957
+--------------------------------------------------
+--------------------------------------------------
+Epoch 26 | Time 5.8576 sec | Valid Loss 1.1125 | Test Loss 1.1988
+--------------------------------------------------
+--------------------------------------------------
+Epoch 27 | Time 6.0563 sec | Valid Loss 1.1345 | Test Loss 1.1759
+--------------------------------------------------
+--------------------------------------------------
+Epoch 28 | Time 5.8753 sec | Valid Loss 1.1335 | Test Loss 1.1892
+--------------------------------------------------
+--------------------------------------------------
+Epoch 29 | Time 5.8229 sec | Valid Loss 1.1759 | Test Loss 1.1637
+--------------------------------------------------
+--------------------------------------------------
+Epoch 30 | Time 5.8392 sec | Valid Loss 1.1325 | Test Loss 1.1815
+--------------------------------------------------
+MAE:  1.1553651
+Correlation Coefficient:  0.525437658975715
+mult_acc_7:  0.23580786026200873
+mult_acc_5:  0.2838427947598253
+F1 score:  0.6966374103078223
+Accuracy:  0.6898148148148148

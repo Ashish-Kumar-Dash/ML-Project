@@ -1,0 +1,118 @@
+CMD: /usr/bin/python3 /kaggle/working/repo/kaggle/run_upstream.py --arm bypass -- --pretrained_model /kaggle/input/datasets/ashishkumardash/mplmm-backbone/mosei_kaggle_t4.pt --dataset mosi --data_path /kaggle/working/data/mosi_data.pkl --drop_rate 0.7 --num_epochs 30 --when 10 --batch_size 64 --seed 4 --name /kaggle/working/r3/mosi/ckpt/bypass_P_s4.pt
+/usr/local/lib/python3.13/dist-packages/torch/__init__.py:1324: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at /pytorch/torch/csrc/tensor/python_tensor.cpp:434.)
+  _C._set_default_tensor_type(t)
+[run_upstream] arm=bypass applied
+/kaggle/working/repo/third_party/MPLMM/modules/position_embedding.py:20: UserWarning: The number of elements in the out tensor of shape [50] is 50 which does not match the computed number of elements 66. Note that this may occur as a result of rounding error. The out tensor will be resized to a tensor of shape (66,). (Triggered internally at /pytorch/aten/src/ATen/native/cuda/RangeFactories.cu:242.)
+  torch.arange(padding_idx + 1, max_pos, out=getattr(make_positions, buf_name))
+Missing key(s) in state_dict :proj_l.weight
+Missing key(s) in state_dict :proj_a.weight
+Missing key(s) in state_dict :proj_v.weight
+Missing key(s) in state_dict :out_layer.weight
+Missing key(s) in state_dict :out_layer.bias
+--------------------------------------------------
+Epoch  1 | Time 6.7225 sec | Valid Loss 1.4142 | Test Loss 1.5098
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s4.pt
+--------------------------------------------------
+Epoch  2 | Time 5.9517 sec | Valid Loss 1.4120 | Test Loss 1.4989
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s4.pt
+--------------------------------------------------
+Epoch  3 | Time 5.9558 sec | Valid Loss 1.4088 | Test Loss 1.5090
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s4.pt
+--------------------------------------------------
+Epoch  4 | Time 5.9722 sec | Valid Loss 1.4127 | Test Loss 1.5097
+--------------------------------------------------
+--------------------------------------------------
+Epoch  5 | Time 5.8999 sec | Valid Loss 1.4134 | Test Loss 1.4953
+--------------------------------------------------
+--------------------------------------------------
+Epoch  6 | Time 5.9987 sec | Valid Loss 1.4141 | Test Loss 1.4899
+--------------------------------------------------
+--------------------------------------------------
+Epoch  7 | Time 6.0230 sec | Valid Loss 1.4139 | Test Loss 1.4916
+--------------------------------------------------
+--------------------------------------------------
+Epoch  8 | Time 5.9742 sec | Valid Loss 1.4140 | Test Loss 1.4852
+--------------------------------------------------
+--------------------------------------------------
+Epoch  9 | Time 5.9393 sec | Valid Loss 1.4166 | Test Loss 1.4802
+--------------------------------------------------
+--------------------------------------------------
+Epoch 10 | Time 5.9125 sec | Valid Loss 1.4076 | Test Loss 1.4739
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s4.pt
+--------------------------------------------------
+Epoch 11 | Time 5.9219 sec | Valid Loss 1.3765 | Test Loss 1.4446
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s4.pt
+--------------------------------------------------
+Epoch 12 | Time 5.8659 sec | Valid Loss 1.2939 | Test Loss 1.4032
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s4.pt
+--------------------------------------------------
+Epoch 13 | Time 5.8529 sec | Valid Loss 1.2040 | Test Loss 1.2939
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s4.pt
+--------------------------------------------------
+Epoch 14 | Time 5.8819 sec | Valid Loss 1.2862 | Test Loss 1.3285
+--------------------------------------------------
+--------------------------------------------------
+Epoch 15 | Time 5.8563 sec | Valid Loss 1.2120 | Test Loss 1.2827
+--------------------------------------------------
+--------------------------------------------------
+Epoch 16 | Time 5.8206 sec | Valid Loss 1.1617 | Test Loss 1.2871
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s4.pt
+--------------------------------------------------
+Epoch 17 | Time 5.8275 sec | Valid Loss 1.2701 | Test Loss 1.2476
+--------------------------------------------------
+--------------------------------------------------
+Epoch 18 | Time 5.8931 sec | Valid Loss 1.2881 | Test Loss 1.3620
+--------------------------------------------------
+--------------------------------------------------
+Epoch 19 | Time 6.0045 sec | Valid Loss 1.2238 | Test Loss 1.3103
+--------------------------------------------------
+--------------------------------------------------
+Epoch 20 | Time 6.0512 sec | Valid Loss 1.1663 | Test Loss 1.2740
+--------------------------------------------------
+--------------------------------------------------
+Epoch 21 | Time 6.0593 sec | Valid Loss 1.2563 | Test Loss 1.2480
+--------------------------------------------------
+--------------------------------------------------
+Epoch 22 | Time 6.0723 sec | Valid Loss 1.1600 | Test Loss 1.3175
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s4.pt
+--------------------------------------------------
+Epoch 23 | Time 5.9986 sec | Valid Loss 1.1506 | Test Loss 1.3874
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s4.pt
+--------------------------------------------------
+Epoch 24 | Time 6.0722 sec | Valid Loss 1.1208 | Test Loss 1.2171
+--------------------------------------------------
+Saved model at /kaggle/working/r3/mosi/ckpt/bypass_P_s4.pt
+--------------------------------------------------
+Epoch 25 | Time 6.0155 sec | Valid Loss 1.1588 | Test Loss 1.3184
+--------------------------------------------------
+--------------------------------------------------
+Epoch 26 | Time 6.1085 sec | Valid Loss 1.1880 | Test Loss 1.2710
+--------------------------------------------------
+--------------------------------------------------
+Epoch 27 | Time 6.0408 sec | Valid Loss 1.1750 | Test Loss 1.2636
+--------------------------------------------------
+--------------------------------------------------
+Epoch 28 | Time 5.8456 sec | Valid Loss 1.1673 | Test Loss 1.2861
+--------------------------------------------------
+--------------------------------------------------
+Epoch 29 | Time 5.8703 sec | Valid Loss 1.1802 | Test Loss 1.3459
+--------------------------------------------------
+--------------------------------------------------
+Epoch 30 | Time 5.8072 sec | Valid Loss 1.2348 | Test Loss 1.2826
+--------------------------------------------------
+MAE:  1.1762409
+Correlation Coefficient:  0.5199279405154886
+mult_acc_7:  0.2445414847161572
+mult_acc_5:  0.29694323144104806
+F1 score:  0.7218273420479304
+Accuracy:  0.7129629629629629
